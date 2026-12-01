@@ -1370,7 +1370,8 @@ export default function PortfolioApp() {
               <div
                 className="tma-showcase-box"
                 style={{
-                  marginTop: "2.25rem",
+                  marginTop: "4.5rem",
+                  marginBottom: "2.5rem",
                   padding: "1.35rem",
                   borderRadius: "20px",
                   background: "var(--card-bg, rgba(255, 255, 255, 0.9))",
