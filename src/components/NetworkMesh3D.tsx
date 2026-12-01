@@ -9,6 +9,9 @@ export default function NetworkMesh3D() {
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+    if (typeof window !== "undefined" && window.innerWidth <= 767) {
+      return;
+    }
 
     const width = container.clientWidth || 320;
     const height = 166;

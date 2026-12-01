@@ -118,6 +118,9 @@ export default function PortfolioApp() {
 
   // GSAP complex hero stagger, workflow bar & scroll depth
   useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth <= 767) {
+      return;
+    }
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.fromTo(
