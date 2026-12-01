@@ -1360,7 +1360,7 @@ export default function PortfolioApp() {
                   whileHover={{ y: -5 }}
                 >
                   <div className="stack-img">
-                    <img src={item.image} alt={item.name} />
+                    <img src={item.image} alt={item.name}  className={item.image.includes("esp32") ? "esp32-icon" : ""}/>
                   </div>
                   <div className="stack-title">{item.name}</div>
                   <div className="stack-role">{item.role}</div>
