@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+  const [showAllTma, setShowAllTma] = useState<boolean>(false);
+  const [navHidden, setNavHidden] = useState<boolean>(false);
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "motion/react";
@@ -17,6 +19,7 @@ import {
   TECH_STACK,
   WORKFLOW_STEPS,
 } from "@/data/portfolio";
+import { TMA_POSTS } from "@/data/tmaPosts";
 import NetworkMesh3D from "./NetworkMesh3D";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -1275,6 +1278,113 @@ export default function PortfolioApp() {
                   }
                 )}
               </div>
+
+            {TMA_POSTS.length > 0 && (
+              <div
+                className="tma-showcase-box"
+                style={{
+                  marginTop: "2.25rem",
+                  padding: "1.35rem",
+                  borderRadius: "20px",
+                  background: "var(--card-bg, rgba(255, 255, 255, 0.9))",
+                  border: "1px solid var(--border, rgba(148, 163, 184, 0.25))",
+                  boxShadow: "0 12px 30px -18px rgba(15, 23, 42, 0.2)",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "0.75rem",
+                    marginBottom: "1rem",
+                  }}
+                >
+                  <div>
+                    <span
+                      style={{
+                        display: "inline-block",
+                        fontSize: "0.75rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.04em",
+                        textTransform: "uppercase",
+                        color: "var(--accent, #4f46e5)",
+                        marginBottom: "0.2rem",
+                      }}
+                    >
+                      APJII Internship Technical Write-ups
+                    </span>
+                    <h3 style={{ margin: 0, fontSize: "1.15rem", fontWeight: 800 }}>
+                      Tugas Magang APJII (TMA) — {TMA_POSTS.length} Dokumentasi Praktikum
+                    </h3>
+                    <p style={{ margin: "0.25rem 0 0", fontSize: "0.88rem", opacity: 0.8 }}>
+                      Catatan langkah demi langkah konfigurasi jaringan, MikroTik RouterOS, GNS3, routing, serta administrasi server Linux selama PKL di APJII.
+                    </p>
+                  </div>
+                  <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      style={{ padding: "0.45rem 0.85rem", fontSize: "0.82rem" }}
+                      onClick={() => setShowAllTma((prev) => !prev)}
+                    >
+                      {showAllTma ? "Ringkas Daftar ↑" : `Lihat Semua (${TMA_POSTS.length}) ↓`}
+                    </button>
+                    <a
+                      href="https://varelmirzandi.blogspot.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                      style={{ padding: "0.45rem 0.85rem", fontSize: "0.82rem" }}
+                    >
+                      Buka Blog APJII ↗
+                    </a>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                    gap: "0.75rem",
+                  }}
+                >
+                  {(showAllTma ? TMA_POSTS : TMA_POSTS.slice(0, 6)).map((post) => (
+                    <a
+                      key={post.url}
+                      href={post.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        gap: "0.35rem",
+                        padding: "0.85rem 1rem",
+                        borderRadius: "14px",
+                        background: "rgba(248, 250, 252, 0.94)",
+                        border: "1px solid rgba(148, 163, 184, 0.25)",
+                        textDecoration: "none",
+                        color: "inherit",
+                        transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                      }}
+                    >
+                      <span style={{ fontSize: "0.75rem", opacity: 0.65, fontFamily: "monospace" }}>
+                        {post.date}
+                      </span>
+                      <span style={{ fontSize: "0.9rem", fontWeight: 700, lineHeight: 1.35 }}>
+                        {post.title}
+                      </span>
+                      <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--accent, #4f46e5)" }}>
+                        Baca langkah praktikum ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
 
               {/* 3. Engineering Case Highlights */}
               <div className="extra-block">
