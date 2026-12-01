@@ -1403,6 +1403,115 @@ export default function PortfolioApp() {
         </section>
 
         {/* MINI ARCADE: PACKET CATCHER */}
+        
+
+        {/* CONTACT */}
+        <section id="contact" className="sec">
+          <div className="sec-head">
+            <h2>Hubungi Saya</h2>
+            <p>Punya pertanyaan? Kirimi saya pesan atau terhubung melalui tautan berikut.</p>
+          </div>
+
+          <div className="contact-grid">
+            <div className="card">
+              <h3 style={{ marginBottom: "0.45rem" }}>Hubungi</h3>
+              <p className="card-desc" style={{ marginBottom: "1rem" }}>
+                Ada yang ingin didiskusikan? Kirim catatan di sini.
+              </p>
+              <form onSubmit={handleAddComment}>
+                <div className="field">
+                  <label htmlFor="cName">Name *</label>
+                  <input
+                    id="cName"
+                    type="text"
+                    placeholder="Nama Anda"
+                    maxLength={40}
+                    required
+                    value={nameInput}
+                    onChange={(e) => setNameInput(e.target.value)}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="cMsg">
+                    <span>Message *</span>
+                    <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: "0.72rem" }}>
+                      {msgInput.length} / 280
+                    </span>
+                  </label>
+                  <textarea
+                    id="cMsg"
+                    placeholder="Tulis pesan Anda..."
+                    maxLength={280}
+                    required
+                    value={msgInput}
+                    onChange={(e) => setMsgInput(e.target.value)}
+                  />
+                </div>
+                <button type="submit" className="btn btn-primary">
+                  Kirim Pesan
+                </button>
+              </form>
+            </div>
+
+            <div className="card">
+              <h3 style={{ marginBottom: "0.9rem" }}>Comments ({comments.length})</h3>
+              <div>
+                {comments.map((c, idx) => (
+                  <motion.div
+                    key={c.id}
+                    className="comment-card"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45 }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                        marginBottom: "0.35rem",
+                        fontSize: "0.85rem",
+                      }}
+                    >
+                      <div>
+                        <strong>{c.name}</strong>
+                        {c.pinned && (
+                          <span style={{ color: "#a855f7", fontSize: "0.72rem", marginLeft: "6px" }}>
+                            Pinned
+                          </span>
+                        )}
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                        <span
+                          style={{
+                            color: "var(--muted)",
+                            fontFamily: '"JetBrains Mono", monospace',
+                            fontSize: "0.75rem",
+                          }}
+                        >
+                          {c.date}
+                        </span>
+                        {!c.pinned && (
+                          <button
+                            type="button"
+                            className="del-btn"
+                            onClick={() => handleDeleteComment(idx)}
+                            title="Hapus komentar"
+                          >
+                            Hapus
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <p style={{ color: "var(--muted)", fontSize: "0.88rem", margin: 0 }}>{c.msg}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="arcade" className="sec">
           <div className="sec-head">
             <h2>Packet Catcher Arcade</h2>
@@ -1509,113 +1618,6 @@ export default function PortfolioApp() {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CONTACT */}
-        <section id="contact" className="sec">
-          <div className="sec-head">
-            <h2>Hubungi Saya</h2>
-            <p>Punya pertanyaan? Kirimi saya pesan atau terhubung melalui tautan berikut.</p>
-          </div>
-
-          <div className="contact-grid">
-            <div className="card">
-              <h3 style={{ marginBottom: "0.45rem" }}>Hubungi</h3>
-              <p className="card-desc" style={{ marginBottom: "1rem" }}>
-                Ada yang ingin didiskusikan? Kirim catatan di sini.
-              </p>
-              <form onSubmit={handleAddComment}>
-                <div className="field">
-                  <label htmlFor="cName">Name *</label>
-                  <input
-                    id="cName"
-                    type="text"
-                    placeholder="Nama Anda"
-                    maxLength={40}
-                    required
-                    value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="cMsg">
-                    <span>Message *</span>
-                    <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: "0.72rem" }}>
-                      {msgInput.length} / 280
-                    </span>
-                  </label>
-                  <textarea
-                    id="cMsg"
-                    placeholder="Tulis pesan Anda..."
-                    maxLength={280}
-                    required
-                    value={msgInput}
-                    onChange={(e) => setMsgInput(e.target.value)}
-                  />
-                </div>
-                <button type="submit" className="btn btn-primary">
-                  Kirim Pesan
-                </button>
-              </form>
-            </div>
-
-            <div className="card">
-              <h3 style={{ marginBottom: "0.9rem" }}>Comments ({comments.length})</h3>
-              <div>
-                {comments.map((c, idx) => (
-                  <motion.div
-                    key={c.id}
-                    className="comment-card"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45 }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        gap: "0.5rem",
-                        marginBottom: "0.35rem",
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      <div>
-                        <strong>{c.name}</strong>
-                        {c.pinned && (
-                          <span style={{ color: "#a855f7", fontSize: "0.72rem", marginLeft: "6px" }}>
-                            Pinned
-                          </span>
-                        )}
-                      </div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                        <span
-                          style={{
-                            color: "var(--muted)",
-                            fontFamily: '"JetBrains Mono", monospace',
-                            fontSize: "0.75rem",
-                          }}
-                        >
-                          {c.date}
-                        </span>
-                        {!c.pinned && (
-                          <button
-                            type="button"
-                            className="del-btn"
-                            onClick={() => handleDeleteComment(idx)}
-                            title="Hapus komentar"
-                          >
-                            Hapus
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                    <p style={{ color: "var(--muted)", fontSize: "0.88rem", margin: 0 }}>{c.msg}</p>
-                  </motion.div>
-                ))}
-              </div>
             </div>
           </div>
         </section>
