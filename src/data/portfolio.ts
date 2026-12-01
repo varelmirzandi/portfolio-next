@@ -1,0 +1,363 @@
+export type CategoryId = "all" | "linux" | "iot" | "network";
+export type ShowcasePane = "projects" | "certs" | "stack";
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  category: Exclude<CategoryId, "all">;
+  description: string;
+  tags: string[];
+  repoUrl: string;
+  kicker: string;
+  bullets: string[];
+  challenge: string;
+  solution: string;
+  searchMeta: string;
+}
+
+export interface CertificateItem {
+  id: string;
+  issuer: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  category: Exclude<CategoryId, "all">;
+  description: string;
+  featured: boolean;
+  searchMeta: string;
+}
+
+export interface TechStackItem {
+  name: string;
+  role: string;
+  image: string;
+}
+
+export interface CommentItem {
+  id: string;
+  name: string;
+  date: string;
+  msg: string;
+  pinned?: boolean;
+}
+
+export interface PipelineStage {
+  step: string;
+  title: string;
+  badge: string;
+  summary: string;
+  detail: string;
+}
+
+export interface WorkflowStep {
+  phase: string;
+  title: string;
+  desc: string;
+  output: string;
+}
+
+export interface QuickCommandItem {
+  id: string;
+  title: string;
+  command: string;
+  note: string;
+}
+
+export const HERO_PHRASES: string[] = [
+  "Network & Telecom Student",
+  "Linux SysAdmin & Nginx Architect",
+  "ESP32 + LM35 Telemetry Builder",
+];
+
+export const PILLARS = [
+  {
+    tag: "01 • ROUTING",
+    title: "Network Topology",
+    desc: "Subnetting, ACL, NAT, dan manajemen RouterOS serta simulasi Cisco Packet Tracer.",
+    color: "#38bdf8",
+  },
+  {
+    tag: "02 • LINUX OPS",
+    title: "Reverse Proxy & TLS",
+    desc: "Konfigurasi virtual host Nginx, sertifikat Local Root CA, dan layanan systemd.",
+    color: "#a855f7",
+  },
+  {
+    tag: "03 • EMBEDDED",
+    title: "IoT Telemetry",
+    desc: "Akuisisi sensor suhu LM35, pengondisian sinyal, dan endpoint API JSON.",
+    color: "#10b981",
+  },
+  {
+    tag: "04 • AUTOMATION",
+    title: "Healthcheck Scripts",
+    desc: "Skrip Bash ringan untuk memantau layanan, status HTTP, TLS, dan memori.",
+    color: "#f59e0b",
+  },
+];
+
+export const PIPELINE_STAGES: PipelineStage[] = [
+  {
+    step: "STAGE 01",
+    title: "Client & Local DNS",
+    badge: "portfolio.local / iot.local",
+    summary: "Permintaan HTTPS dari browser diarahkan ke host lokal lab.",
+    detail: "Menggunakan resolusi host lokal dan sertifikat yang ditandatangani Local Root CA agar koneksi HTTPS berjalan tanpa peringatan tidak aman.",
+  },
+  {
+    step: "STAGE 02",
+    title: "Nginx Reverse Proxy",
+    badge: "TLS Termination • Proxy",
+    summary: "Menangani koneksi HTTPS, header proxy, dan perutean jalur layanan.",
+    detail: "Memisahkan trafik antarmuka statis dan endpoint API/telemetri dengan konfigurasi virtual host yang terstruktur.",
+  },
+  {
+    step: "STAGE 03",
+    title: "Systemd & API Service",
+    badge: "Auto-Restart • JSON API",
+    summary: "Layanan latar belakang berjalan stabil dengan pemulihan otomatis.",
+    detail: "Unit systemd menjaga proses tetap aktif, memudahkan pemantauan log lewat journalctl, serta menyajikan data telemetri JSON.",
+  },
+  {
+    step: "STAGE 04",
+    title: "Network & Sensor Nodes",
+    badge: "RouterOS • ESP32 + LM35",
+    summary: "Integrasi routing/NAT/ACL serta akuisisi sinyal suhu analog.",
+    detail: "Menghubungkan simulasi/perangkat jaringan dengan node sensor LM35 yang melalui pengondisian sinyal op-amp dan low-pass filter.",
+  },
+];
+
+export const WORKFLOW_STEPS: WorkflowStep[] = [
+  {
+    phase: "STEP 01",
+    title: "Topology & Signal Design",
+    desc: "Merancang skema IP, segmentasi jaringan, atau rangkaian pengondisian sinyal sebelum menyentuh konfigurasi akhir.",
+    output: "Diagram & Parameter Awal",
+  },
+  {
+    phase: "STEP 02",
+    title: "Config & Automation",
+    desc: "Menerapkan konfigurasi RouterOS/Cisco, virtual host Nginx, unit systemd, atau skrip otomatisasi yang rapi.",
+    output: "Konfigurasi Tersanitasi",
+  },
+  {
+    phase: "STEP 03",
+    title: "TLS & Access Hardening",
+    desc: "Memasang sertifikat Local Root CA, membatasi akses dengan ACL/firewall, dan memastikan izin file aman.",
+    output: "Akses Terkendali & Terenkripsi",
+  },
+  {
+    phase: "STEP 04",
+    title: "Healthcheck & Verification",
+    desc: "Menguji status layanan, respons HTTP, masa berlaku TLS, serta lonjakan data sensor secara berkala.",
+    output: "Log & Status Terverifikasi",
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "linux",
+    title: "Linux Server Automation",
+    image: "assets/img/nginx_logo_icon_145035.png",
+    imageAlt: "Linux Server Automation",
+    category: "linux",
+    description:
+      "Multi-domain Nginx reverse proxy dengan Local Root CA tepercaya, systemd service, dan skrip Bash health-check.",
+    tags: ["Nginx", "TLS/PKI", "Systemd", "Bash"],
+    repoUrl: "https://github.com/varelmirzandi/linux-server-automation",
+    kicker: "PROJECT DETAILS • LINUX LAB",
+    bullets: [
+      "Virtual host HTTPS berbasis Local Root CA yang dipercaya sistem.",
+      "Layanan systemd dengan auto-restart dan pengecekan status berkala.",
+      "Skrip Bash health-check untuk layanan, HTTP, dan sertifikat TLS.",
+    ],
+    challenge: "Mengelola banyak layanan lokal agar tetap mudah dipantau dan memakai HTTPS tepercaya.",
+    solution: "Memusatkan routing di Nginx reverse proxy, mengotomatisasi restart lewat systemd, dan membuat skrip Bash healthcheck.",
+    searchMeta: "linux server automation nginx tls pki systemd bash reverse proxy",
+  },
+  {
+    id: "iot",
+    title: "ESP32 + LM35 Telemetry",
+    image: "assets/img/esp32-removebg-preview.png",
+    imageAlt: "ESP32 + LM35 Telemetry",
+    category: "iot",
+    description:
+      "Sistem pemantauan suhu dengan pengondisian sinyal hardware, API JSON Python, dan grafik real-time.",
+    tags: ["ESP32", "LM35", "Python API", "Telemetry"],
+    repoUrl: "https://github.com/varelmirzandi/esp32-temp-monitoring",
+    kicker: "PROJECT DETAILS • IOT TELEMETRY",
+    bullets: [
+      "Pengondisian sinyal analog LM35 dengan op-amp & low-pass filter.",
+      "Endpoint telemetri JSON dan simulasi lonjakan data sensor.",
+      "Pemantauan suhu serta ambang batas secara real-time.",
+    ],
+    challenge: "Sinyal analog sensor rawan noise dan lonjakan pembacaan yang bisa memicu alarm palsu.",
+    solution: "Menggunakan op-amp + low-pass filter di sisi hardware serta validasi ambang batas pada endpoint telemetri.",
+    searchMeta: "esp32 lm35 telemetry suhu op-amp low-pass filter python api grafik",
+  },
+  {
+    id: "net",
+    title: "Network Infrastructure Labs",
+    image: "assets/img/Cisco-Logo-2006-presente-650x366-removebg-preview.png",
+    imageAlt: "Network Infrastructure Labs",
+    category: "network",
+    description:
+      "Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.",
+    tags: ["RouterOS", "Cisco ACL", "NAT", "MTCNA"],
+    repoUrl: "https://github.com/varelmirzandi/network-infrastructure-labs",
+    kicker: "PROJECT DETAILS • NETWORK LABS",
+    bullets: [
+      "Ekspor konfigurasi MikroTik RouterOS yang sudah disanitasi.",
+      "Skenario routing, Access Control List (ACL), dan NAT di Packet Tracer.",
+      "Dokumentasi terstruktur untuk arsip praktikum jaringan.",
+    ],
+    challenge: "Menyimpan hasil lab jaringan agar aman dibagikan tanpa membocorkan kredensial atau IP privat sensitif.",
+    solution: "Menyusun skrip/catatan sanitasi konfigurasi RouterOS dan mengelompokkan skenario routing, ACL, serta NAT.",
+    searchMeta: "network infrastructure labs mikrotik routeros cisco packet tracer acl nat routing",
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "apjii-prakerin",
+    issuer: "Sertifikasi Utama & Industri",
+    title: "Praktik Kerja Industri — APJII Wilayah Jawa Timur",
+    image: "assets/certs/apjii-prakerin.png",
+    imageAlt: "Sertifikat Praktik Kerja Industri APJII Jawa Timur Varel Bambang Mirzandi",
+    category: "network",
+    description: "Sertifikat Praktik Kerja Industri di Asosiasi Penyelenggara Jasa Internet Indonesia (APJII) Pengurus Wilayah Jawa Timur (1 Juli – 31 Desember 2024).",
+    featured: true,
+    searchMeta: "apjii asosiasi penyelenggara jasa internet indonesia jawa timur praktik kerja industri prakerin isp",
+  },
+  {
+    id: "mtcna-official",
+    issuer: "Sertifikasi Utama & Industri",
+    title: "MikroTik Certified Network Associate (MTCNA)",
+    image: "assets/certs/mtcna-official.png",
+    imageAlt: "Sertifikat Resmi MTCNA Varel Bambang Mirzandi",
+    category: "network",
+    description: "Sertifikasi internasional resmi MikroTik mencakup manajemen RouterOS, routing statis, firewall filter/NAT, QoS, dan tunneling.",
+    featured: true,
+    searchMeta: "mtcna mikrotik certified network associate resmi routeros routing firewall nat",
+  },
+  {
+    id: "idn-mikrotik",
+    issuer: "ID-Networkers",
+    title: "MikroTik Dasar — ID-Networkers",
+    image: "assets/certs/idn-mikrotik-dasar.png",
+    imageAlt: "Sertifikat MikroTik Dasar ID-Networkers",
+    category: "network",
+    description: "Pelatihan konfigurasi dasar MikroTik RouterOS, manajemen antarmuka, DHCP, firewall, dan bandwidth management.",
+    featured: true,
+    searchMeta: "mikrotik dasar id-networkers routeros firewall dhcp",
+  },
+  {
+    id: "idn-linux",
+    issuer: "ID-Networkers",
+    title: "Belajar Linux dari Nol — ID-Networkers",
+    image: "assets/certs/idn-linux-dasar.png",
+    imageAlt: "Sertifikat Belajar Linux dari Nol ID-Networkers",
+    category: "linux",
+    description: "Dasar administrasi sistem operasi Linux, manajemen file/permission, proses, layanan server, dan perintah terminal.",
+    featured: false,
+    searchMeta: "belajar linux dari nol id-networkers sysadmin terminal permission server",
+  },
+  {
+    id: "idn-jaringan",
+    issuer: "ID-Networkers",
+    title: "Jaringan Komputer Dasar — ID-Networkers",
+    image: "assets/certs/idn-jaringan-dasar.png",
+    imageAlt: "Sertifikat Jaringan Komputer Dasar ID-Networkers",
+    category: "network",
+    description: "Fundamental model OSI/TCP-IP, pengalamatan IPv4, subnetting, switching, dan perutean dasar.",
+    featured: false,
+    searchMeta: "jaringan komputer dasar id-networkers subnetting osi tcp ip routing",
+  },
+  {
+    id: "cert-1",
+    issuer: "Btech Academy",
+    title: "Linux System Administration — Btech Academy",
+    image: "assets/certs/certificate-1.png",
+    imageAlt: "Sertifikat Linux System Administration Varel Bambang Mirzandi",
+    category: "linux",
+    description: "Sertifikat penyelesaian modul Linux System Administration mencakup administrasi sistem, layanan, dan manajemen server Linux.",
+    featured: false,
+    searchMeta: "linux system administration btech academy sysadmin server",
+  },
+  {
+    id: "cert-2",
+    issuer: "Btech Academy",
+    title: "Docker Fundamental — Btech Academy",
+    image: "assets/certs/certificate-2.png",
+    imageAlt: "Sertifikat Docker Fundamental Varel Bambang Mirzandi",
+    category: "linux",
+    description: "Sertifikat penyelesaian modul Docker Fundamental meliputi kontainerisasi aplikasi, image, volume, dan jaringan container.",
+    featured: false,
+    searchMeta: "docker fundamental btech academy container image",
+  },
+  {
+    id: "cert-2024",
+    issuer: "Btech Academy",
+    title: "Automation with Ansible — Btech Academy",
+    image: "assets/certs/cert-20241028.png",
+    imageAlt: "Sertifikat Automation with Ansible Varel Bambang Mirzandi",
+    category: "linux",
+    description: "Sertifikat penyelesaian modul Automation with Ansible untuk otomatisasi konfigurasi dan manajemen infrastruktur.",
+    featured: false,
+    searchMeta: "automation with ansible btech academy playbook otomatisasi infrastruktur",
+  },
+  {
+    id: "ukk-depan",
+    issuer: "Uji Kompetensi Keahlian (UKK)",
+    title: "Uji Kompetensi Keahlian (UKK) — Sertifikat",
+    image: "assets/certs/ukk-depan.png",
+    imageAlt: "Sertifikat UKK Halaman Depan",
+    category: "network",
+    description: "Sertifikat kelulusan Uji Kompetensi Keahlian (UKK) bidang teknik jaringan dan administrasi infrastruktur.",
+    featured: false,
+    searchMeta: "ukk uji kompetensi keahlian jaringan",
+  },
+  {
+    id: "ukk-belakang",
+    issuer: "Uji Kompetensi Keahlian (UKK)",
+    title: "Uji Kompetensi Keahlian (UKK) — Daftar Unit",
+    image: "assets/certs/ukk-belakang.png",
+    imageAlt: "Sertifikat UKK Halaman Belakang",
+    category: "network",
+    description: "Rincian unit kompetensi teknis yang diujikan dan dinyatakan kompeten pada Uji Kompetensi Keahlian.",
+    featured: false,
+    searchMeta: "ukk unit kompetensi keahlian jaringan",
+  },
+];
+
+export const TECH_STACK: TechStackItem[] = [
+  { name: "MikroTik", role: "Routing & Firewall", image: "assets/img/mikrotik-removebg-preview.png" },
+  { name: "Cisco", role: "Switching & ACL", image: "assets/img/Cisco-Logo-2006-presente-650x366-removebg-preview.png" },
+  { name: "Ubuntu", role: "Linux Server", image: "assets/img/ubuntu-logo-svgrepo-com.png" },
+  { name: "Nginx", role: "Reverse Proxy", image: "assets/img/nginx_logo_icon_145035.png" },
+  { name: "ESP32", role: "IoT Telemetry", image: "assets/img/esp32-removebg-preview.png" },
+  { name: "Python", role: "API & Scripting", image: "assets/img/python-removebg-preview.png" },
+];
+
+export const QUICK_COMMANDS: QuickCommandItem[] = [
+  {
+    id: "cmd-health",
+    title: "Lab Healthcheck Script",
+    command: "./scripts/lab-healthcheck.sh",
+    note: "Cek status service, HTTP, sertifikat TLS, dan memori.",
+  },
+  {
+    id: "cmd-nginx",
+    title: "Nginx Syntax & Reload",
+    command: "sudo nginx -t && sudo systemctl reload nginx",
+    note: "Validasi konfigurasi virtual host sebelum diterapkan.",
+  },
+  {
+    id: "cmd-journal",
+    title: "Systemd Service Logs",
+    command: "journalctl -u nginx.service -n 30 --no-pager",
+    note: "Pantau log layanan secara ringkas saat troubleshooting.",
+  },
+];
