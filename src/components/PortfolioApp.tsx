@@ -356,7 +356,7 @@ export default function PortfolioApp() {
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    const dpr = 1;
     const rectW = Math.max(280, Math.min(640, canvas.clientWidth || window.innerWidth - 48));
     const rectH = 230;
     const targetW = Math.round(rectW * dpr);
@@ -386,9 +386,10 @@ export default function PortfolioApp() {
   const paintBackdrop = (ctx: CanvasRenderingContext2D, w: number, h: number) => {
     ctx.fillStyle = "#eaf0fb";
     ctx.fillRect(0, 0, w, h);
+    if (isMobileArcadeRef.current) return;
     ctx.strokeStyle = "rgba(79, 70, 229, 0.09)";
     ctx.lineWidth = 1;
-    const step = isMobileArcadeRef.current ? 44 : 36;
+    const step = 36;
     for (let x = 0; x <= w; x += step) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
@@ -528,23 +529,27 @@ export default function PortfolioApp() {
         rafRef.current = window.requestAnimationFrame(step);
         return;
       }
-      const minDelta = isMobileArcadeRef.current ? 1000 / 35 : 0;
-      if (minDelta > 0 && lastFrameRef.current && now - lastFrameRef.current < minDelta) {
+      const mobile = isMobileArcadeRef.current;
+      const minDelta = mobile ? 1000 / 30 : 0;
+      const rawElapsed = lastFrameRef.current ? now - lastFrameRef.current : 1000 / 60;
+      if (minDelta > 0 && lastFrameRef.current && rawElapsed < minDelta) {
         rafRef.current = window.requestAnimationFrame(step);
         return;
       }
       lastFrameRef.current = now;
+      const dt = mobile ? Math.min(2.2, Math.max(0.8, rawElapsed / (1000 / 60))) : 1;
+
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
       paintBackdrop(ctx, canvas.width, canvas.height);
       const c = catcherRef.current;
 
-      if (keysRef.current.left) c.x -= c.speed;
-      if (keysRef.current.right) c.x += c.speed;
+      if (keysRef.current.left) c.x -= c.speed * dt;
+      if (keysRef.current.right) c.x += c.speed * dt;
       c.x = Math.max(c.w / 2 + 8, Math.min(canvas.width - c.w / 2 - 8, c.x));
 
-      spawnTimerRef.current++;
+      spawnTimerRef.current += dt;
       const interval = Math.max(24, 52 - Math.floor(scoreRef.current / 4));
       if (spawnTimerRef.current >= interval) {
         spawnDrop();
@@ -553,10 +558,11 @@ export default function PortfolioApp() {
 
       for (let i = dropsRef.current.length - 1; i >= 0; i--) {
         const d = dropsRef.current[i];
-        d.trail.push({ x: d.x, y: d.y });
-        const maxTrail = isMobileArcadeRef.current ? 3 : 6;
-        while (d.trail.length > maxTrail) d.trail.shift();
-        d.y += d.vy;
+        if (!mobile) {
+          d.trail.push({ x: d.x, y: d.y });
+          while (d.trail.length > 6) d.trail.shift();
+        }
+        d.y += d.vy * dt;
 
         const hitX = Math.abs(d.x - c.x) < c.w / 2 + d.r * 0.65;
         const hitY = d.y + d.r >= c.y && d.y - d.r <= c.y + c.h;
@@ -565,10 +571,12 @@ export default function PortfolioApp() {
           if (d.bad) {
             ripplesRef.current.push({ x: d.x, y: d.y, r: 10, maxR: 46, alpha: 0.9, bad: true });
             popupsRef.current.push({ x: d.x, y: d.y - 8, vy: -1.3, alpha: 1, text: "-1 LIFE", bad: true });
-            canvas.classList.remove("is-shaking");
-            void canvas.offsetWidth;
-            canvas.classList.add("is-shaking");
-            window.setTimeout(() => canvas.classList.remove("is-shaking"), 300);
+            if (!mobile) {
+              canvas.classList.remove("is-shaking");
+              void canvas.offsetWidth;
+              canvas.classList.add("is-shaking");
+              window.setTimeout(() => canvas.classList.remove("is-shaking"), 300);
+            }
 
             livesRef.current -= 1;
             setLives(livesRef.current);
@@ -601,19 +609,20 @@ export default function PortfolioApp() {
           continue;
         }
 
-        d.trail.forEach((pt, idx) => {
-          const ratio = (idx + 1) / (d.trail.length + 1);
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, d.r * (0.45 + ratio * 0.35), 0, Math.PI * 2);
-          ctx.fillStyle = d.bad
-            ? `rgba(220, 38, 38, ${(ratio * 0.14).toFixed(3)})`
-            : `rgba(5, 150, 105, ${(ratio * 0.14).toFixed(3)})`;
-          ctx.fill();
-          ctx.restore();
-        });
+        if (!mobile) {
+          d.trail.forEach((pt, idx) => {
+            const ratio = (idx + 1) / (d.trail.length + 1);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, d.r * (0.45 + ratio * 0.35), 0, Math.PI * 2);
+            ctx.fillStyle = d.bad
+              ? `rgba(220, 38, 38, ${(ratio * 0.14).toFixed(3)})`
+              : `rgba(5, 150, 105, ${(ratio * 0.14).toFixed(3)})`;
+            ctx.fill();
+            ctx.restore();
+          });
+        }
 
-        ctx.save();
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fillStyle = d.bad ? "rgba(220, 38, 38, 0.15)" : "rgba(5, 150, 105, 0.16)";
@@ -625,18 +634,16 @@ export default function PortfolioApp() {
         ctx.font = '700 9px "JetBrains Mono", monospace';
         ctx.textAlign = "center";
         ctx.fillText(d.label, d.x, d.y + 3);
-        ctx.restore();
       }
 
       for (let j = ripplesRef.current.length - 1; j >= 0; j--) {
         const rp = ripplesRef.current[j];
-        rp.r += 2.2;
-        rp.alpha -= 0.045;
+        rp.r += 2.2 * dt;
+        rp.alpha -= 0.045 * dt;
         if (rp.alpha <= 0 || rp.r >= rp.maxR) {
           ripplesRef.current.splice(j, 1);
           continue;
         }
-        ctx.save();
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
         ctx.strokeStyle = rp.bad
@@ -644,25 +651,23 @@ export default function PortfolioApp() {
           : `rgba(5, 150, 105, ${rp.alpha.toFixed(2)})`;
         ctx.lineWidth = 2.2;
         ctx.stroke();
-        ctx.restore();
       }
 
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.textAlign = "center";
       for (let k = popupsRef.current.length - 1; k >= 0; k--) {
         const p = popupsRef.current[k];
-        p.y += p.vy;
-        p.alpha -= 0.028;
+        p.y += p.vy * dt;
+        p.alpha -= 0.028 * dt;
         if (p.alpha <= 0) {
           popupsRef.current.splice(k, 1);
           continue;
         }
-        ctx.save();
         ctx.globalAlpha = Math.max(0, p.alpha);
         ctx.fillStyle = p.bad ? "#dc2626" : "#059669";
-        ctx.font = '700 12px "JetBrains Mono", monospace';
-        ctx.textAlign = "center";
         ctx.fillText(p.text, p.x, p.y);
-        ctx.restore();
       }
+      ctx.globalAlpha = 1;
 
       drawCatcher(ctx);
       rafRef.current = window.requestAnimationFrame(step);
