@@ -1653,7 +1653,7 @@ section[id] .sec-head {
 }
 
 /* Mobile-only Packet Catcher Arcade tuning (keeps desktop >= 768px untouched) */
-@media (max-width: 767px) {
+@media (max-width: 1024px) {
   .arcade-card {
     padding: 0.9rem;
   }
@@ -1683,7 +1683,7 @@ section[id] .sec-head {
 }
 
 /* Mobile-only performance tuning (keeps desktop >= 768px untouched) */
-@media (max-width: 767px) {
+@media (max-width: 1024px) {
   .card,
   .nav,
   .hero-panel,

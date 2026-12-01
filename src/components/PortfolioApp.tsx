@@ -118,7 +118,7 @@ export default function PortfolioApp() {
 
   // GSAP complex hero stagger, workflow bar & scroll depth
   useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth <= 767) {
+    if (typeof window !== "undefined" && window.innerWidth <= 1024) {
       return;
     }
     const ctx = gsap.context(() => {
@@ -338,7 +338,7 @@ export default function PortfolioApp() {
   const syncArcadeMetrics = () => {
     const canvas = canvasRef.current;
     if (!canvas || typeof window === "undefined") return;
-    const mobile = window.innerWidth <= 767;
+    const mobile = window.innerWidth <= 1024;
     isMobileArcadeRef.current = mobile;
 
     if (!mobile) {
