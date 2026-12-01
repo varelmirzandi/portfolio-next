@@ -276,6 +276,7 @@ export default function PortfolioApp() {
   const [activeCat, setActiveCat] = useState<CategoryId>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllCerts, setShowAllCerts] = useState<boolean>(false);
+  const [navHidden, setNavHidden] = useState<boolean>(false);
   const [previewCert, setPreviewCert] = useState<{ title: string; image: string; desc: string } | null>(null);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
 
@@ -666,6 +667,37 @@ export default function PortfolioApp() {
   const visibleCerts = CERTIFICATES.filter((c) => showAllCerts || c.featured);
   const activeStage = PIPELINE_STAGES[selectedStageIdx] || PIPELINE_STAGES[0];
 
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY || 0;
+
+    const handleNavScroll = () => {
+      const currentY = window.scrollY || 0;
+      if (currentY <= 90) {
+        setNavHidden(false);
+      } else if (currentY > lastScrollY + 8) {
+        setNavHidden(true);
+      } else if (currentY < lastScrollY - 6) {
+        setNavHidden(false);
+      }
+      lastScrollY = currentY;
+    };
+
+    const handleTopHover = (e: PointerEvent) => {
+      if (e.clientY <= 84) {
+        setNavHidden(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleNavScroll, { passive: true });
+    window.addEventListener("pointermove", handleTopHover, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleNavScroll);
+      window.removeEventListener("pointermove", handleTopHover);
+    };
+  }, []);
+
   return (
     <div
       ref={pageRef}
@@ -688,7 +720,7 @@ export default function PortfolioApp() {
         <div className="glow-orb orb-right" />
       </div>
 
-      <header>
+      <header className={`site-header ${navHidden ? "nav-is-hidden" : ""}`}>
         <div className="nav-inner">
           <a href="#home" className="brand">
             <span className="brand-icon">

@@ -1628,3 +1628,26 @@ section[id] .sec-head {
   padding-top: 0 !important;
   margin-bottom: 1.25rem !important;
 }
+
+
+/* Auto-hide Navbar on Scroll Down, Reveal on Scroll Up or Top Cursor */
+.site-header {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease !important;
+  will-change: transform, opacity;
+}
+
+.site-header.nav-is-hidden {
+  transform: translateY(-105%) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header.nav-is-hidden {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+  }
+}
