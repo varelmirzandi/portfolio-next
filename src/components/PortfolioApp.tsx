@@ -320,6 +320,9 @@ export default function PortfolioApp() {
   const livesRef = useRef<number>(3);
   const rafRef = useRef<number>(0);
   const spawnTimerRef = useRef<number>(0);
+  const lastFrameRef = useRef<number>(0);
+  const inViewRef = useRef<boolean>(true);
+  const isMobileArcadeRef = useRef<boolean>(false);
   const keysRef = useRef<{ left: boolean; right: boolean }>({ left: false, right: false });
   const catcherRef = useRef<{ x: number; y: number; w: number; h: number; speed: number }>({
     x: 450,
@@ -328,6 +331,45 @@ export default function PortfolioApp() {
     h: 20,
     speed: 7.5,
   });
+
+  const syncArcadeMetrics = () => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof window === "undefined") return;
+    const mobile = window.innerWidth <= 767;
+    isMobileArcadeRef.current = mobile;
+
+    if (!mobile) {
+      if (canvas.width !== 900 || canvas.height !== 270) {
+        canvas.width = 900;
+        canvas.height = 270;
+      }
+      catcherRef.current.w = 112;
+      catcherRef.current.h = 20;
+      catcherRef.current.y = 235;
+      catcherRef.current.speed = 7.5;
+      if (!runningRef.current) {
+        catcherRef.current.x = canvas.width / 2;
+      }
+      return;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    const rectW = Math.max(280, Math.min(640, canvas.clientWidth || window.innerWidth - 48));
+    const rectH = 230;
+    const targetW = Math.round(rectW * dpr);
+    const targetH = Math.round(rectH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    catcherRef.current.w = Math.round(92 * dpr);
+    catcherRef.current.h = Math.round(18 * dpr);
+    catcherRef.current.y = canvas.height - Math.round(32 * dpr);
+    catcherRef.current.speed = 6.2 * dpr;
+    if (!runningRef.current) {
+      catcherRef.current.x = canvas.width / 2;
+    }
+  };
   const dropsRef = useRef<DropItem[]>([]);
   const ripplesRef = useRef<RippleItem[]>([]);
   const popupsRef = useRef<PopupItem[]>([]);
@@ -343,7 +385,7 @@ export default function PortfolioApp() {
     ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = "rgba(79, 70, 229, 0.09)";
     ctx.lineWidth = 1;
-    const step = 36;
+    const step = isMobileArcadeRef.current ? 44 : 36;
     for (let x = 0; x <= w; x += step) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
@@ -376,25 +418,36 @@ export default function PortfolioApp() {
   };
 
   const drawIdle = () => {
+    syncArcadeMetrics();
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     paintBackdrop(ctx, canvas.width, canvas.height);
     ctx.fillStyle = "#1e293b";
-    ctx.font = '600 15px "JetBrains Mono", monospace';
+    const mobile = isMobileArcadeRef.current;
+    ctx.font = mobile ? '600 12px "JetBrains Mono", monospace' : '600 15px "JetBrains Mono", monospace';
     ctx.textAlign = "center";
-    ctx.fillText(
-      "NODE: Nginx + RouterOS Ready • Catch [200] & [TLS], Avoid [ERR]",
-      canvas.width / 2,
-      canvas.height / 2 - 12
-    );
+    if (mobile) {
+      ctx.fillText("NODE: Nginx + RouterOS Ready", canvas.width / 2, canvas.height / 2 - 22);
+      ctx.fillText("Catch [200] & [TLS] • Avoid [ERR]", canvas.width / 2, canvas.height / 2 - 4);
+    } else {
+      ctx.fillText(
+        "NODE: Nginx + RouterOS Ready • Catch [200] & [TLS], Avoid [ERR]",
+        canvas.width / 2,
+        canvas.height / 2 - 12
+      );
+    }
     drawCatcher(ctx);
   };
 
   useEffect(() => {
     drawIdle();
 
+    const onResize = () => {
+      if (!runningRef.current) drawIdle();
+      else syncArcadeMetrics();
+    };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") keysRef.current.left = true;
       if (e.key === "ArrowRight") keysRef.current.right = true;
@@ -404,10 +457,24 @@ export default function PortfolioApp() {
       if (e.key === "ArrowRight") keysRef.current.right = false;
     };
 
+    let observer: IntersectionObserver | null = null;
+    if (canvasRef.current && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          inViewRef.current = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(canvasRef.current);
+    }
+
+    window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
     return () => {
       window.cancelAnimationFrame(rafRef.current);
+      observer?.disconnect();
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     };
@@ -415,9 +482,11 @@ export default function PortfolioApp() {
   }, []);
 
   const startGame = () => {
+    syncArcadeMetrics();
     const canvas = canvasRef.current;
     if (!canvas) return;
     window.cancelAnimationFrame(rafRef.current);
+    lastFrameRef.current = 0;
     scoreRef.current = 0;
     livesRef.current = 3;
     dropsRef.current = [];
@@ -450,8 +519,18 @@ export default function PortfolioApp() {
       });
     };
 
-    const step = () => {
+    const step = (now: number = performance.now()) => {
       if (!runningRef.current) return;
+      if (document.hidden || !inViewRef.current) {
+        rafRef.current = window.requestAnimationFrame(step);
+        return;
+      }
+      const minDelta = isMobileArcadeRef.current ? 1000 / 35 : 0;
+      if (minDelta > 0 && lastFrameRef.current && now - lastFrameRef.current < minDelta) {
+        rafRef.current = window.requestAnimationFrame(step);
+        return;
+      }
+      lastFrameRef.current = now;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
@@ -472,7 +551,8 @@ export default function PortfolioApp() {
       for (let i = dropsRef.current.length - 1; i >= 0; i--) {
         const d = dropsRef.current[i];
         d.trail.push({ x: d.x, y: d.y });
-        if (d.trail.length > 6) d.trail.shift();
+        const maxTrail = isMobileArcadeRef.current ? 3 : 6;
+        while (d.trail.length > maxTrail) d.trail.shift();
         d.y += d.vy;
 
         const hitX = Math.abs(d.x - c.x) < c.w / 2 + d.r * 0.65;
