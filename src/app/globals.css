@@ -1599,3 +1599,30 @@ section[id="contact"] {
   scroll-margin-top: 78px;
   padding-top: 1.5rem;
 }
+
+
+/* Tighter Section Top Spacing */
+html {
+  scroll-behavior: smooth;
+}
+
+.hero {
+  padding-top: 1.4rem !important;
+  padding-bottom: 2.2rem !important;
+  min-height: auto !important;
+}
+
+section[id="about"],
+section[id="portfolio"],
+section[id="arcade"],
+section[id="contact"] {
+  scroll-margin-top: 56px !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 3rem !important;
+}
+
+section[id] .sec-head {
+  margin-top: 0 !important;
+  padding-top: 0.35rem !important;
+  margin-bottom: 1.5rem !important;
+}
