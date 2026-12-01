@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync": "bash scripts/sync-portfolio.sh"
   },
   "dependencies": {
     "@types/three": "^0.187.0",
