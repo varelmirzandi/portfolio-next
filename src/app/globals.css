@@ -592,11 +592,11 @@ header {
 }
 
 section[id], .sec-head, .subtabs, .extra-block { scroll-margin-top: 92px; }
-section.sec { padding: 4.8rem 0 4.2rem; }
+section.sec { padding: 2.75rem 0 2.35rem; }
 
 .sec-head {
   text-align: center;
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.5rem;
 }
 
 .sec-head h2 {
@@ -1271,13 +1271,13 @@ footer {
 
 /* Extra Meaningful Sections */
 .extra-block {
-  margin-top: 6.5rem;
-  padding-top: 3.5rem;
+  margin-top: 2.75rem;
+  padding-top: 1.85rem;
   border-top: 1px dashed var(--border-active);
 }
 
 .extra-head {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .extra-kicker {
