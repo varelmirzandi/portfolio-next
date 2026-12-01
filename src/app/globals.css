@@ -591,7 +591,7 @@ header {
   margin-bottom: 0.35rem;
 }
 
-section[id], .sec-head, .subtabs { scroll-margin-top: 124px; }
+section[id], .sec-head, .subtabs { scroll-margin-top: 78px; }
 section.sec { padding: 4.2rem 0 3.6rem; }
 
 .sec-head {
@@ -1585,4 +1585,17 @@ footer {
   padding: 0.45rem !important;
   border-radius: 14px !important;
   box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35) !important;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id="about"],
+section[id="portfolio"],
+section[id="arcade"],
+section[id="contact"] {
+  scroll-margin-top: 78px;
+  padding-top: 1.5rem;
 }
