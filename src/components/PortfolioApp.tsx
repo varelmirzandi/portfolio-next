@@ -540,7 +540,7 @@ export default function PortfolioApp() {
         return;
       }
       const mobile = isMobileArcadeRef.current;
-      const minDelta = mobile ? 1000 / 30 : 0;
+      const minDelta = mobile ? 1000 / 45 : 0;
       const rawElapsed = lastFrameRef.current ? now - lastFrameRef.current : 1000 / 60;
       if (minDelta > 0 && lastFrameRef.current && rawElapsed < minDelta) {
         rafRef.current = window.requestAnimationFrame(step);
@@ -564,11 +564,8 @@ export default function PortfolioApp() {
         c.x += c.speed * dt;
       }
       if (pointerTargetXRef.current !== null) {
-        const diff = pointerTargetXRef.current - c.x;
-        const factor = mobile ? Math.min(1, 0.55 * dt) : 1;
-        c.x += diff * factor;
-        if (Math.abs(diff) < 0.5) {
-          c.x = pointerTargetXRef.current;
+        c.x = pointerTargetXRef.current;
+        if (mobile) {
           pointerTargetXRef.current = null;
         }
       }
@@ -655,10 +652,12 @@ export default function PortfolioApp() {
         ctx.lineWidth = 1.8;
         ctx.strokeStyle = d.bad ? "#dc2626" : "#059669";
         ctx.stroke();
-        ctx.fillStyle = d.bad ? "#991b1b" : "#065f46";
-        ctx.font = '700 9px "JetBrains Mono", monospace';
-        ctx.textAlign = "center";
-        ctx.fillText(d.label, d.x, d.y + 3);
+        if (!mobile) {
+          ctx.fillStyle = d.bad ? "#991b1b" : "#065f46";
+          ctx.font = '700 9px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.fillText(d.label, d.x, d.y + 3);
+        }
       }
 
       for (let j = ripplesRef.current.length - 1; j >= 0; j--) {
