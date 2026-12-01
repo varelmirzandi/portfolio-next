@@ -1601,14 +1601,16 @@ section[id="contact"] {
 }
 
 
+
+
 /* Tighter Section Top Spacing */
 html {
   scroll-behavior: smooth;
 }
 
 .hero {
-  padding-top: 1.4rem !important;
-  padding-bottom: 2.2rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 2rem !important;
   min-height: auto !important;
 }
 
@@ -1616,13 +1618,13 @@ section[id="about"],
 section[id="portfolio"],
 section[id="arcade"],
 section[id="contact"] {
-  scroll-margin-top: 56px !important;
-  padding-top: 0.75rem !important;
-  padding-bottom: 3rem !important;
+  scroll-margin-top: 58px !important;
+  padding-top: 0.25rem !important;
+  padding-bottom: 2.75rem !important;
 }
 
 section[id] .sec-head {
-  margin-top: 0 !important;
-  padding-top: 0.35rem !important;
-  margin-bottom: 1.5rem !important;
+  margin-top: -0.5rem !important;
+  padding-top: 0 !important;
+  margin-bottom: 1.25rem !important;
 }
