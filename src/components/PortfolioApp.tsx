@@ -1333,10 +1333,7 @@ export default function PortfolioApp() {
               </div>
             </div>
           </div>
-        </section>
 
-
-        <section id="ops" className="sec">
           {/* 4. Lab Quick Ops Commands */}
           <div className="extra-block">
             <div className="extra-head">
