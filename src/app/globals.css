@@ -1271,8 +1271,8 @@ footer {
 
 /* Extra Meaningful Sections */
 .extra-block {
-  margin-top: 4rem;
-  padding-top: 2.6rem;
+  margin-top: 6.5rem;
+  padding-top: 3.5rem;
   border-top: 1px dashed var(--border-active);
 }
 
