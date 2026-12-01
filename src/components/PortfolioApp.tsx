@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-  const [showAllTma, setShowAllTma] = useState<boolean>(false);
-  const [navHidden, setNavHidden] = useState<boolean>(false);
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "motion/react";
@@ -66,6 +64,8 @@ interface PopupItem {
 }
 
 export default function PortfolioApp() {
+  const [showAllTma, setShowAllTma] = useState<boolean>(false);
+  const [navHidden, setNavHidden] = useState<boolean>(false);
   const pageRef = useRef<HTMLDivElement | null>(null);
 
   // Toast state
@@ -279,7 +279,6 @@ export default function PortfolioApp() {
   const [activeCat, setActiveCat] = useState<CategoryId>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllCerts, setShowAllCerts] = useState<boolean>(false);
-  const [navHidden, setNavHidden] = useState<boolean>(false);
   const [previewCert, setPreviewCert] = useState<{ title: string; image: string; desc: string } | null>(null);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
 
