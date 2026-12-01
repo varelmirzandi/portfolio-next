@@ -327,6 +327,7 @@ export default function PortfolioApp() {
   const inViewRef = useRef<boolean>(true);
   const isMobileArcadeRef = useRef<boolean>(false);
   const keysRef = useRef<{ left: boolean; right: boolean }>({ left: false, right: false });
+  const pointerTargetXRef = useRef<number | null>(null);
   const catcherRef = useRef<{ x: number; y: number; w: number; h: number; speed: number }>({
     x: 450,
     y: 235,
@@ -406,6 +407,15 @@ export default function PortfolioApp() {
 
   const drawCatcher = (ctx: CanvasRenderingContext2D) => {
     const c = catcherRef.current;
+    if (isMobileArcadeRef.current) {
+      ctx.fillStyle = "#4f46e5";
+      ctx.fillRect(c.x - c.w / 2, c.y, c.w, c.h);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.textAlign = "center";
+      ctx.fillText("GATEWAY NODE", c.x, c.y + 13);
+      return;
+    }
     ctx.save();
     ctx.fillStyle = "#4f46e5";
     ctx.beginPath();
@@ -545,8 +555,23 @@ export default function PortfolioApp() {
       paintBackdrop(ctx, canvas.width, canvas.height);
       const c = catcherRef.current;
 
-      if (keysRef.current.left) c.x -= c.speed * dt;
-      if (keysRef.current.right) c.x += c.speed * dt;
+      if (keysRef.current.left) {
+        pointerTargetXRef.current = null;
+        c.x -= c.speed * dt;
+      }
+      if (keysRef.current.right) {
+        pointerTargetXRef.current = null;
+        c.x += c.speed * dt;
+      }
+      if (pointerTargetXRef.current !== null) {
+        const diff = pointerTargetXRef.current - c.x;
+        const factor = mobile ? Math.min(1, 0.55 * dt) : 1;
+        c.x += diff * factor;
+        if (Math.abs(diff) < 0.5) {
+          c.x = pointerTargetXRef.current;
+          pointerTargetXRef.current = null;
+        }
+      }
       c.x = Math.max(c.w / 2 + 8, Math.min(canvas.width - c.w / 2 - 8, c.x));
 
       spawnTimerRef.current += dt;
@@ -680,7 +705,12 @@ export default function PortfolioApp() {
     if (!runningRef.current || !canvasRef.current) return;
     const rect = canvasRef.current.getBoundingClientRect();
     const scaleX = canvasRef.current.width / Math.max(rect.width, 1);
-    catcherRef.current.x = (clientX - rect.left) * scaleX;
+    const nextX = (clientX - rect.left) * scaleX;
+    if (isMobileArcadeRef.current) {
+      pointerTargetXRef.current = nextX;
+    } else {
+      catcherRef.current.x = nextX;
+    }
   };
 
   // Comments state
@@ -1778,8 +1808,15 @@ export default function PortfolioApp() {
               id="packetCanvas"
               width={900}
               height={270}
+              style={{ touchAction: isMobileArcadeRef.current ? "none" : "auto" }}
               onPointerMove={(e) => handleCanvasPointer(e.clientX)}
               onPointerDown={(e) => handleCanvasPointer(e.clientX)}
+              onPointerUp={() => {
+                if (isMobileArcadeRef.current) pointerTargetXRef.current = null;
+              }}
+              onPointerCancel={() => {
+                pointerTargetXRef.current = null;
+              }}
             />
 
             <div className="arcade-hint">
