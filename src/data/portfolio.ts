@@ -204,18 +204,18 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: "Network Infrastructure Labs",
     category: "network",
     description:
-      "Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi dan skenario praktikum Cisco Packet Tracer meliputi routing, ACL, dan NAT.",
-    tags: ["RouterOS", "Cisco ACL", "NAT", "MTCNA"],
+      "Konfigurasi RouterOS (RB951Ui-2nD) tersanitasi, simulasi topologi PNETlab, dan praktikum Cisco meliputi routing, ACL, serta NAT.",
+    tags: ["RouterOS", "Cisco", "PNETlab", "ACL & NAT", "MTCNA"],
     repoUrl: "https://github.com/varelmirzandi/network-infrastructure-labs",
     kicker: "PROJECT DETAILS • NETWORK LABS",
     bullets: [
-      "Ekspor konfigurasi MikroTik RouterOS yang sudah disanitasi.",
-      "Skenario routing, Access Control List (ACL), dan NAT di Packet Tracer.",
-      "Dokumentasi terstruktur untuk arsip praktikum jaringan.",
+      "Ekspor konfigurasi MikroTik RouterOS yang sudah disanitasi beserta checklist troubleshooting.",
+      "Skenario routing, Access Control List (ACL), NAT, serta simulasi topologi virtual di PNETlab.",
+      "Dokumentasi lab terstruktur untuk jaringan, switching, dan dasar keamanan jaringan.",
     ],
     challenge: "Menyimpan hasil lab jaringan agar aman dibagikan tanpa membocorkan kredensial atau IP privat sensitif.",
-    solution: "Menyusun skrip/catatan sanitasi konfigurasi RouterOS dan mengelompokkan skenario routing, ACL, serta NAT.",
-    searchMeta: "network infrastructure labs mikrotik routeros cisco packet tracer acl nat routing",
+    solution: "Menyusun skrip/catatan sanitasi konfigurasi RouterOS dan mengelompokkan skenario routing, ACL, NAT, serta simulasi topologi.",
+    searchMeta: "network infrastructure labs mikrotik routeros cisco packet tracer pnetlab cyber security acl nat routing",
   },
 ];
 
