@@ -523,7 +523,54 @@ export default function PortfolioApp() {
               >
                 Projects ↗
               </motion.a>
-<div className="mini-metrics">
+              <motion.a
+                href="#portfolio"
+                className="btn btn-secondary"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
+              >
+              </motion.a>
+              <motion.a
+                href="#contact"
+                className="btn btn-secondary"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
+              >
+                Contact ✉
+              </motion.a>
+            </div>
+
+            <div className="gsap-hero-item quick-links">
+              <a
+                href="https://github.com/varelmirzandi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="q-link"
+              >
+                GitHub @varelmirzandi ↗
+              </a>
+              <a
+                href="https://varelmirzandi.github.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="q-link"
+              >
+                GitHub Pages ↗
+              </a>
+            </div>
+          </div>
+
+          <div className="gsap-hero-panel gsap-hero-float hero-panel">
+            <div className="panel-top">
+              <span>lab-telemetry.local • 3D View</span>
+              <span className="live-pill">● ONLINE</span>
+            </div>
+
+            <NetworkMesh3D />
+
+            <div className="mini-metrics">
               <div className="m-box">
                 <span className="m-icon-wrap">
                   <img src="assets/img/nginx_logo_icon_145035.png" alt="Nginx" />
@@ -958,7 +1005,7 @@ export default function PortfolioApp() {
                   marginBottom: "2.5rem",
                   padding: "1.35rem",
                   borderRadius: "20px",
-                  background: "rgba(15, 23, 42, 0.92)",
+                  background: "var(--card-bg, rgba(255, 255, 255, 0.9))",
                   border: "1px solid var(--border, rgba(148, 163, 184, 0.25))",
                   boxShadow: "0 12px 30px -18px rgba(15, 23, 42, 0.2)",
                 }}
