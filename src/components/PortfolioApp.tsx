@@ -1067,6 +1067,7 @@ export default function PortfolioApp() {
                       href={post.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="tma-post-card"
                       style={{
                         display: "flex",
                         flexDirection: "column",
