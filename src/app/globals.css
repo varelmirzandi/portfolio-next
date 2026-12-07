@@ -2395,3 +2395,36 @@ footer {
     padding: 1.35rem 1.25rem !important;
   }
 }
+
+/* === PREVENT OVERLAP ON PROJECT CARDS & PORTFOLIO SCROLL === */
+#portfolio,
+section#portfolio {
+  scroll-margin-top: 96px !important;
+  padding-top: 2.25rem !important;
+}
+
+#portfolio .grid-2,
+#portfolio .grid-2-even,
+#portfolio .projects-grid,
+#portfolio .showcase-grid {
+  row-gap: 1.75rem !important;
+  column-gap: 1.5rem !important;
+  align-items: stretch !important;
+}
+
+#portfolio .card,
+#portfolio .flip-card,
+#portfolio .project-card {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.card-media,
+.project-media,
+.flip-front {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  overflow: visible !important;
+}
