@@ -1869,10 +1869,10 @@ body {
 }
 
 .site-header {
-  background: rgba(7, 12, 23, 0.88) !important;
+  background: rgba(7, 12, 23, 0.9) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
 }
 
 .scroll-progress {
@@ -1898,22 +1898,16 @@ body {
   animation: auroraDriftReverse 14s ease-in-out infinite !important;
 }
 
-/* Perbaiki kontras judul, chip, tag, dan teks di Hero & About */
-.status-chip,
-.s-tag,
-.tag {
-  background: rgba(15, 23, 42, 0.9) !important;
-  color: #e2e8f0 !important;
-  border: 1px solid rgba(148, 163, 184, 0.26) !important;
+/* Judul hero: "Network & Linux" terang tegas, "Engineer" gradasi menyala */
+.hero h1 {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
 }
 
-.hero h1,
-.hero h1 span,
-section h1,
-section h2,
-section h3 {
+.hero h1 > span:not(.grad-line),
+.hero h1 span:not(.grad-line) {
   color: #f8fafc !important;
-  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-fill-color: #f8fafc !important;
 }
 
 .hero h1 .grad-line,
@@ -1925,24 +1919,55 @@ section h3 {
   -webkit-text-fill-color: transparent !important;
 }
 
-.hero-desc,
-.card-desc,
+/* Tulisan berjalan / ticker di bawah hero */
+[class*="ticker"],
+[class*="marquee"],
+.capability-strip,
+.hero-ticker,
+.marquee-track,
+.marquee-item {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(56, 189, 248, 0.22) !important;
+}
+
+[class*="ticker"] *,
+[class*="marquee"] *,
+.marquee-item * {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+
+/* Kutipan About Me & teks paragraf */
 .about-quote,
-blockquote,
+.quote-box,
+.about-quote *,
+.quote-box * {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+
+.hero-desc,
 p {
   color: #cbd5e1;
 }
 
-.hero-desc {
-  color: #cbd5e1 !important;
+/* Chip, skill tags, tombol */
+.status-chip,
+.s-tag,
+.tag {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
 }
 
 /* Hero panel & mini metrics */
 .hero-panel {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(10, 17, 32, 0.9)) !important;
-  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(10, 17, 32, 0.92)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.26) !important;
 }
 
 .hero-panel::before {
@@ -1957,83 +1982,130 @@ p {
 
 .m-box {
   background: rgba(15, 23, 42, 0.92) !important;
-  border: 1px solid rgba(148, 163, 184, 0.2) !important;
-  color: #f1f5f9 !important;
-}
-
-/* Perbaiki semua kartu, TMA write-ups, stage aktif, dan blok grup agar tidak putih/pucat */
-.card,
-.flip-face,
-.cert-group-block,
-.tma-card,
-.tma-item,
-.stage-card,
-.pipeline-card,
-[class*="tma"] {
-  background: rgba(15, 23, 42, 0.92) !important;
-  color: #f1f5f9 !important;
-  border-color: rgba(148, 163, 184, 0.2) !important;
-}
-
-.stage-card.is-active,
-.stage-card[aria-pressed="true"],
-.pipeline-step.is-active,
-.is-active.stage-item {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(79, 70, 229, 0.24)) !important;
-  border-color: #38bdf8 !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
   color: #f8fafc !important;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 16px 36px -16px rgba(2, 6, 23, 0.85) !important;
 }
 
-/* Perbaiki logo & ikon gelap agar terlihat jelas di latar gelap */
-.m-icon-wrap,
-.stack-icon-wrap,
-.banner-box,
-.card img,
-.stack-card img {
-  color: #f8fafc;
+/* Kartu identitas / logo VM di About Me & ikon/logo lain */
+.about-id-card,
+.id-card,
+.profile-badge-card,
+.about-card,
+[class*="id-card"],
+[class*="about-card"] {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(20, 31, 56, 0.94)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+  color: #f8fafc !important;
 }
 
-.m-icon-wrap svg,
-.stack-icon-wrap svg {
-  color: #38bdf8 !important;
+.about-id-card *,
+.id-card *,
+.profile-badge-card *,
+.about-card * {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
 }
 
 .stack-card img,
 .m-icon-wrap img,
-.about-badge img,
-.id-card img {
-  background: rgba(248, 250, 252, 0.92) !important;
+.id-card img,
+.about-id-card img {
+  background: rgba(248, 250, 252, 0.96) !important;
   padding: 6px !important;
   border-radius: 10px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* State aktif saat diklik (Stage / Tab / Filter) agar selalu kontras tinggi */
+.is-active,
+.active,
+[aria-selected="true"],
+[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(79, 70, 229, 0.28)) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.is-active *,
+.active *,
+[aria-selected="true"] *,
+[aria-pressed="true"] * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Seksi APJII & kartu TMA agar gelap & terbaca jelas */
+[class*="tma"],
+[class*="apjii"],
+.apjii-box,
+.tma-section {
+  background: rgba(15, 23, 42, 0.94) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+[class*="tma"] h1,
+[class*="tma"] h2,
+[class*="tma"] h3,
+[class*="tma"] h4,
+[class*="tma"] p,
+[class*="tma"] span,
+[class*="tma"] a,
+[class*="apjii"] h1,
+[class*="apjii"] h2,
+[class*="apjii"] h3,
+[class*="apjii"] h4,
+[class*="apjii"] p,
+[class*="apjii"] span,
+[class*="apjii"] a {
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+}
+
+/* Grid 2 kolom merata untuk susunan 4 item */
+.grid-2-even {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.25rem !important;
+}
+
+@media (max-width: 768px) {
+  .grid-2-even {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.card,
+.flip-face,
+.cert-group-block {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  transition:
+    transform 0.34s var(--spring),
+    box-shadow 0.34s var(--ease),
+    border-color 0.26s ease;
 }
 
 .card:hover,
-.m-box:hover,
-.stage-card:hover {
+.m-box:hover {
   transform: translateY(-4px);
   border-color: rgba(34, 211, 238, 0.55) !important;
-  box-shadow: 0 20px 44px -18px rgba(2, 6, 23, 0.9), 0 0 20px rgba(34, 211, 238, 0.14) !important;
 }
 
 .btn-primary {
   background: linear-gradient(135deg, #0284c7, #4f46e5) !important;
   color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
   border: 1px solid rgba(125, 211, 252, 0.35) !important;
 }
 
 .btn-secondary,
 .q-link {
-  background: rgba(15, 23, 42, 0.88) !important;
+  background: rgba(15, 23, 42, 0.9) !important;
   color: #e2e8f0 !important;
-  border: 1px solid rgba(148, 163, 184, 0.25) !important;
-}
-
-.btn-secondary:hover,
-.q-link:hover {
-  border-color: rgba(34, 211, 238, 0.55) !important;
-  background: rgba(30, 41, 59, 0.95) !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.26) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
