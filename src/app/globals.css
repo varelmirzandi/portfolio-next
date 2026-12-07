@@ -624,17 +624,9 @@ section.sec { padding: 2.75rem 0 2.35rem; }
   margin-bottom: 2rem;
 }
 
-.avatar-wrap { display: flex; justify-content: center; }
 
-.avatar-card {
-  width: 100%;
-  max-width: 330px;
-  border-radius: 20px;
-  padding: 1.2rem;
-  background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
+
+
 
 .id-badge-top {
   display: flex;
@@ -2183,18 +2175,7 @@ p {
 }
 
 /* Kartu identitas & logo di About agar teks + logo jelas dan rapi */
-.about-grid > div:last-child,
 
-.about-grid > div:last-child *,
-
-.about-grid img,
-.brand-icon img,
-.stack-card img,
-.m-icon-wrap img {
-  background: #f8fafc !important;
-  padding: 5px !important;
-  border-radius: 10px !important;
-}
 
 /* Footer bawah agar bersih, gelap, dan terbaca rapi */
 footer {
@@ -2300,28 +2281,12 @@ img[src*="esp32"],
   }
 }
 
-/* === CLEAN AVATAR WRAPPER & SINGLE-LAYER CARDS === */
-/* Wrapper .avatar-wrap harus polos/transparan agar tidak muncul kotak ganda di belakang .avatar-card */
-.about-grid > .avatar-wrap,
-.avatar-wrap,
-.avatar-wrap > div:not(.avatar-card) {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-}
 
-.avatar-card {
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(22, 34, 62, 0.94)) !important;
-  border: 1px solid rgba(56, 189, 248, 0.32) !important;
-  box-shadow: 0 18px 36px -18px rgba(2, 6, 23, 0.85) !important;
-  color: #f8fafc !important;
-}
+/* Wrapper .avatar-wrap harus polos/transparan agar tidak muncul kotak ganda di belakang 
 
-.avatar-card * {
-  color: #f8fafc !important;
-  -webkit-text-fill-color: #f8fafc !important;
-}
+
+
+
 
 /* Pastikan kartu utama hanya satu lapis tanpa bayangan/border luar tambahan */
 .card,
@@ -2330,40 +2295,54 @@ img[src*="esp32"],
 .gsap-stat-card {
   box-shadow: 0 10px 26px -16px rgba(2, 6, 23, 0.75) !important;
 }
-
-/* === REMOVE EXTRA BOX BEHIND AVATAR CARD === */
-.about-grid > div:last-child,
-.about-grid > .avatar-wrap {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  outline: none !important;
-}
-
-.about-grid > div:last-child::before,
-.about-grid > div:last-child::after,
-.avatar-wrap::before,
-.avatar-wrap::after {
-  display: none !important;
-  content: none !important;
+/* === FINAL ABOUT IDENTITY CARD (SINGLE LAYER, DARK SLATE, HIGH CONTRAST) === */
+.about-grid > .avatar-wrap,
+.avatar-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
 .avatar-card {
-  position: relative;
   width: 100%;
-  max-width: 330px;
+  max-width: 340px;
   border-radius: 20px;
-  padding: 1.2rem;
-  background: linear-gradient(145deg, #131c31 0%, #1a2642 100%) !important;
-  border: 1px solid rgba(148, 163, 184, 0.24) !important;
-  box-shadow: 0 18px 36px -18px rgba(2, 6, 23, 0.85) !important;
-  color: #f8fafc !important;
+  padding: 1.25rem;
+  background: linear-gradient(145deg, #111827 0%, #17223b 100%);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 18px 36px -18px rgba(2, 6, 23, 0.9);
+  color: #f8fafc;
 }
 
-.avatar-card *,
-.avatar-card *::before,
-.avatar-card *::after {
-  color: #f8fafc !important;
-  -webkit-text-fill-color: #f8fafc !important;
+.avatar-card .id-badge-name {
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  font-weight: 700;
+}
+
+.avatar-card .id-badge-role,
+.avatar-card .id-badge-meta,
+.avatar-card .id-badge-meta span {
+  color: #cbd5e1;
+  -webkit-text-fill-color: #cbd5e1;
+}
+
+.avatar-card .id-badge-mark {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-card .id-badge-mark img {
+  background: transparent;
+  padding: 0;
+  border-radius: 8px;
+  box-shadow: none;
 }
