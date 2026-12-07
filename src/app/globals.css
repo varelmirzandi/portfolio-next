@@ -2428,3 +2428,75 @@ section#portfolio {
   padding-bottom: 0.5rem !important;
   overflow: visible !important;
 }
+
+/* === LOCK FLIP POSITION & PREVENT SIDE/BOTTOM OVERLAP === */
+#portfolio .grid-2,
+#portfolio .grid-2-even,
+#portfolio .projects-grid,
+#portfolio .showcase-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 1.65rem !important;
+  row-gap: 1.85rem !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  #portfolio .grid-2,
+  #portfolio .grid-2-even,
+  #portfolio .projects-grid,
+  #portfolio .showcase-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 1.5rem !important;
+  }
+}
+
+#portfolio .grid-2 > *,
+#portfolio .grid-2-even > *,
+#portfolio .projects-grid > *,
+#portfolio .showcase-grid > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.flip-card {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 390px !important;
+  transform-origin: center center !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+.flip-inner {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  transform-origin: center center !important;
+  transform-style: preserve-3d !important;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  left: 0 !important;
+}
+
+.flip-card.is-flipped .flip-inner,
+.flip-card[data-flipped="true"] .flip-inner,
+.flip-inner.is-flipped {
+  transform: rotateY(180deg) !important;
+}
+
+.flip-front,
+.flip-back {
+  width: 100% !important;
+  height: 100% !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.flip-back {
+  transform: rotateY(180deg) !important;
+}
