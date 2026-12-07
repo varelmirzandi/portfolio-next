@@ -1834,19 +1834,19 @@ section[id] .sec-head {
 /* === FULL DARK ENGINEERING & DYNAMIC MOTION OVERHAUL === */
 @keyframes auroraDrift {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(36px, -28px, 0) scale(1.1) rotate(6deg);
+    transform: translate3d(32px, -24px, 0) scale(1.08);
   }
 }
 
 @keyframes auroraDriftReverse {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(-34px, 28px, 0) scale(1.08) rotate(-6deg);
+    transform: translate3d(-30px, 24px, 0) scale(1.06);
   }
 }
 
@@ -1859,125 +1859,187 @@ section[id] .sec-head {
   }
 }
 
-@keyframes borderGlowShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 body {
-  background-color: var(--bg);
-  background-image: var(--bg-mesh);
-  color: var(--text);
+  background-color: #070c17 !important;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.14), transparent 38%),
+    radial-gradient(circle at 88% 16%, rgba(129, 140, 248, 0.15), transparent 40%),
+    linear-gradient(180deg, #060a13 0%, #0b1220 55%, #070c17 100%) !important;
+  color: #f1f5f9 !important;
 }
 
 .site-header {
-  background: var(--nav-bg) !important;
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(7, 12, 23, 0.88) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
 }
 
 .scroll-progress {
-  height: 3px;
-  background: linear-gradient(90deg, #22d3ee, #818cf8, #34d399);
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+  height: 3px !important;
+  background: linear-gradient(90deg, #22d3ee, #818cf8, #34d399) !important;
 }
 
 .cursor-spotlight {
   background: radial-gradient(
-    620px circle at var(--mx, 50%) var(--my, 30%),
-    rgba(34, 211, 238, 0.11),
-    rgba(129, 140, 248, 0.06) 38%,
+    600px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(34, 211, 238, 0.1),
     transparent 70%
   ) !important;
 }
 
 .glow-orb.orb-left {
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.24), transparent 70%);
-  animation: auroraDrift 11s ease-in-out infinite !important;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 70%);
+  animation: auroraDrift 12s ease-in-out infinite !important;
 }
 
 .glow-orb.orb-right {
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.24), transparent 70%);
-  animation: auroraDriftReverse 13s ease-in-out infinite !important;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.22), transparent 70%);
+  animation: auroraDriftReverse 14s ease-in-out infinite !important;
 }
 
+/* Perbaiki kontras judul, chip, tag, dan teks di Hero & About */
+.status-chip,
+.s-tag,
+.tag {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.26) !important;
+}
+
+.hero h1,
+.hero h1 span,
+section h1,
+section h2,
+section h3 {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.hero h1 .grad-line,
+.grad-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #34d399 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.hero-desc,
+.card-desc,
+.about-quote,
+blockquote,
+p {
+  color: #cbd5e1;
+}
+
+.hero-desc {
+  color: #cbd5e1 !important;
+}
+
+/* Hero panel & mini metrics */
 .hero-panel {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(11, 18, 34, 0.85));
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  box-shadow: 0 24px 60px -24px rgba(2, 6, 23, 0.9), 0 0 32px rgba(34, 211, 238, 0.08);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(10, 17, 32, 0.9)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
 }
 
 .hero-panel::before {
   content: "";
   position: absolute;
   inset: 0;
-  height: 32%;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(34, 211, 238, 0.06),
-    transparent
-  );
-  animation: scanlineSweep 5.5s linear infinite;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.06), transparent);
+  animation: scanlineSweep 6s linear infinite;
   pointer-events: none;
 }
 
+.m-box {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Perbaiki semua kartu, TMA write-ups, stage aktif, dan blok grup agar tidak putih/pucat */
 .card,
 .flip-face,
-.m-box,
-.cert-group-block {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-color: var(--border);
-  transition:
-    transform 0.36s var(--spring),
-    box-shadow 0.36s var(--ease),
-    border-color 0.28s ease,
-    background-color 0.28s ease;
+.cert-group-block,
+.tma-card,
+.tma-item,
+.stage-card,
+.pipeline-card,
+[class*="tma"] {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+.stage-card.is-active,
+.stage-card[aria-pressed="true"],
+.pipeline-step.is-active,
+.is-active.stage-item {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(79, 70, 229, 0.24)) !important;
+  border-color: #38bdf8 !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 16px 36px -16px rgba(2, 6, 23, 0.85) !important;
+}
+
+/* Perbaiki logo & ikon gelap agar terlihat jelas di latar gelap */
+.m-icon-wrap,
+.stack-icon-wrap,
+.banner-box,
+.card img,
+.stack-card img {
+  color: #f8fafc;
+}
+
+.m-icon-wrap svg,
+.stack-icon-wrap svg {
+  color: #38bdf8 !important;
+}
+
+.stack-card img,
+.m-icon-wrap img,
+.about-badge img,
+.id-card img {
+  background: rgba(248, 250, 252, 0.92) !important;
+  padding: 6px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
 }
 
 .card:hover,
-.m-box:hover {
-  transform: translateY(-6px) scale(1.01);
-  background: var(--surface-hover);
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow:
-    0 24px 52px -20px rgba(2, 6, 23, 0.9),
-    0 0 24px rgba(34, 211, 238, 0.14);
+.m-box:hover,
+.stage-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.55) !important;
+  box-shadow: 0 20px 44px -18px rgba(2, 6, 23, 0.9), 0 0 20px rgba(34, 211, 238, 0.14) !important;
 }
 
 .btn-primary {
-  background: linear-gradient(120deg, #0284c7, #4f46e5, #0d9488, #0284c7);
-  background-size: 240% 240%;
-  animation: borderGlowShift 6s ease infinite;
-  box-shadow: 0 10px 28px -8px rgba(34, 211, 238, 0.45);
-  transition: transform 0.26s var(--spring), box-shadow 0.26s ease;
+  background: linear-gradient(135deg, #0284c7, #4f46e5) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(125, 211, 252, 0.35) !important;
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 14px 34px -8px rgba(56, 189, 248, 0.65);
+.btn-secondary,
+.q-link {
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
 }
 
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  border-color: rgba(34, 211, 238, 0.5);
-  background: rgba(34, 211, 238, 0.08);
+.btn-secondary:hover,
+.q-link:hover {
+  border-color: rgba(34, 211, 238, 0.55) !important;
+  background: rgba(30, 41, 59, 0.95) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .glow-orb.orb-left,
   .glow-orb.orb-right,
-  .hero-panel::before,
-  .btn-primary {
+  .hero-panel::before {
     animation: none !important;
   }
 }
