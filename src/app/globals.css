@@ -2276,3 +2276,35 @@ footer {
   object-fit: contain !important;
   box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35) !important;
 }
+
+/* === ESP32 LOGO CONTRAST & CLEAN CARD LAYERS === */
+/* Logo ESP32 berwarna putih: beri wadah gelap agar logonya jelas terlihat */
+img[src*="esp32"],
+.card-media img[src*="esp32"],
+.flip-front img[src*="esp32"],
+.stack-card img[src*="esp32"] {
+  background: linear-gradient(145deg, #0f172a, #1e293b) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  padding: 10px !important;
+  border-radius: 12px !important;
+}
+
+/* Hindari kotak ganda/bertumpuk di belakang kartu */
+.card::before,
+.card::after,
+.case-card::before,
+.case-card::after {
+  display: none !important;
+}
+
+.grid-2-even {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.3rem !important;
+}
+
+@media (max-width: 768px) {
+  .grid-2-even {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -524,14 +524,6 @@ export default function PortfolioApp() {
                 Projects ↗
               </motion.a>
               <motion.a
-                href="#portfolio"
-                className="btn btn-secondary"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 360, damping: 24 }}
-              >
-              </motion.a>
-              <motion.a
                 href="#contact"
                 className="btn btn-secondary"
                 whileHover={{ y: -2 }}
@@ -1113,7 +1105,7 @@ export default function PortfolioApp() {
                   <p>Catatan singkat mengenai kendala utama di tiap proyek dan pendekatan teknis yang diterapkan.</p>
                 </div>
 
-                <div className="grid-3">
+                <div className="grid-2-even">
                   {PROJECTS.filter((p) => matchesFilter(p.category, p.searchMeta, p.title, p.description)).map(
                     (proj) => (
                       <div key={`case-${proj.id}`} className="card case-card">
