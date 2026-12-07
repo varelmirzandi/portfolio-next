@@ -237,6 +237,66 @@ export const PROJECTS: ProjectItem[] = [
     solution: "Memisahkan data sensitif dari berkas publik, menerapkan praktik hardening dasar, dan menstrukturkan kode secara modular.",
     searchMeta: "cyber security hardening oop dart pemrograman keamanan jaringan linux",
   },
+  {
+    id: "bash-sync-automation",
+    title: "Bash Healthcheck & Static Web Sync",
+    image: "assets/img/ubuntu-logo-svgrepo-com.png",
+    imageAlt: "Bash Healthcheck and Static Web Sync",
+    category: "linux",
+    description:
+      "Skrip Bash untuk pengecekan layanan systemd, metrik sistem, serta validasi Nginx, sinkronisasi rsync --delete, dan reload otomatis.",
+    tags: ["Bash", "Nginx", "Rsync", "Systemd"],
+    repoUrl: "https://github.com/varelmirzandi/linux-server-automation",
+    kicker: "CODING & AUTOMATION • BASH SCRIPTS",
+    bullets: [
+      "Validasi konfigurasi nginx -t sebelum sinkronisasi dan reload layanan.",
+      "Sinkronisasi direktori build statis dengan rsync --delete ke web root.",
+      "Pengecekan status layanan, endpoint HTTP/HTTPS, sertifikat TLS, dan memori.",
+    ],
+    challenge: "Menghindari kesalahan konfigurasi atau file usang saat memperbarui aset web dan memantau status server.",
+    solution: "Menyusun skrip Bash modular dengan strict mode (set -euo pipefail) serta pemeriksaan pra-reload dan kesehatan sistem.",
+    searchMeta: "bash scripts healthcheck service check sync static web nginx rsync linux",
+  },
+  {
+    id: "ansible-docker-lab",
+    title: "Ansible Playbooks & Docker Compose Lab",
+    image: "assets/img/ubuntu.png",
+    imageAlt: "Ansible Playbooks and Docker Compose Lab",
+    category: "linux",
+    description:
+      "Otomasi penyediaan paket dasar Linux, aturan firewall SSH/UFW via Ansible, serta definisi layanan kontainer dengan Docker Compose.",
+    tags: ["Ansible", "Docker", "UFW", "Linux"],
+    repoUrl: "https://github.com/varelmirzandi/linux-server-automation",
+    kicker: "CODING & AUTOMATION • INFRASTRUCTURE AS CODE",
+    bullets: [
+      "Playbook site.yml untuk pembaruan cache paket dan utilitas diagnostik dasar.",
+      "Playbook hardening-basic.yml untuk instalasi UFW dan aturan izin port SSH.",
+      "Contoh compose.example.yml untuk menjalankan layanan kontainer terisolasi.",
+    ],
+    challenge: "Menjaga konsistensi konfigurasi dasar dan layanan kontainer di lingkungan lab Linux secara berulang.",
+    solution: "Mendefinisikan baseline konfigurasi dalam file YAML terstruktur yang dapat diuji lewat mode check/dry-run.",
+    searchMeta: "ansible playbook hardening ufw docker compose automation linux",
+  },
+  {
+    id: "esp32-hotspot-grid",
+    title: "ESP32 Multi-Node Grid & Telemetry API",
+    image: "assets/img/esp32-removebg-preview.png",
+    imageAlt: "ESP32 Multi-Node Grid and Telemetry API",
+    category: "iot",
+    description:
+      "Firmware ESP32, API telemetri Python, dan dashboard pemetaan grid 7 cm untuk pemantauan suhu LM35 serta estimasi titik panas.",
+    tags: ["C/C++ ESP32", "Python", "Firebase", "HTML/JS"],
+    repoUrl: "https://github.com/varelmirzandi/esp32-temp-monitoring",
+    kicker: "CODING & TELEMETRY • EMBEDDED & PYTHON",
+    bullets: [
+      "Pembacaan ADC LM35 dengan averaging, kompensasi gain, dan penyaringan lonjakan.",
+      "Sinkronisasi data ke Firebase Realtime Database serta pemetaan grid segitiga 7 cm.",
+      "Backend Python dengan endpoint /api/telemetry dan simulasi lonjakan /api/spike.",
+    ],
+    challenge: "Menjaga kestabilan pembacaan sensor analog serta memvisualisasikan status node dan titik panas secara real-time.",
+    solution: "Menggabungkan filtering/kalibrasi di firmware dan backend Python dengan dashboard grafik serta peta grid cm.",
+    searchMeta: "esp32 lm35 firebase python api telemetry dashboard grid hotspot",
+  },
 ];
 
 export const CERTIFICATES: CertificateItem[] = [
