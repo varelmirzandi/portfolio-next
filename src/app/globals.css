@@ -2500,3 +2500,25 @@ section#portfolio {
 .flip-back {
   transform: rotateY(180deg) !important;
 }
+
+/* === SMOOTHER, SLOWER FLIP & UI TRANSITIONS === */
+.flip-inner {
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.flip-card,
+.flip-front,
+.flip-back {
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease !important;
+}
+
+.card,
+.pillar-card,
+.case-card,
+.gsap-stat-card,
+.stack-card,
+.btn,
+.pipeline-strip button,
+.pipeline-strip [role="button"] {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, color 0.35s ease !important;
+}
