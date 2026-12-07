@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-theme="light" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+    <html lang="id" data-theme="dark" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body>{children}</body>
     </html>
   );
