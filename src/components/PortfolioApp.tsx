@@ -685,8 +685,8 @@ export default function PortfolioApp() {
                 transition={{ type: "spring", stiffness: 280, damping: 24 }}
               >
                 <div className="id-badge-top">
-                  <span className="id-badge-mark">
-                    <img src="assets/img/favicon-tab.png" alt="VM Monogram" />
+                  <span className="id-badge-mark" style={{ background: "transparent", padding: 0 }}>
+                    <img src="assets/img/varel-logo-badge.png" alt="Varel Mirzandi Monogram" style={{ maxWidth: "44px", height: "auto" }} />
                   </span>
                   <div>
                     <div className="id-badge-name">Varel Bambang Mirzandi</div>
