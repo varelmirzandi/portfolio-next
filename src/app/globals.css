@@ -2115,3 +2115,106 @@ p {
     animation: none !important;
   }
 }
+
+/* === FINAL DARK CONTRAST & POLISH OVERRIDE === */
+.live-pill {
+  color: #34d399 !important;
+  -webkit-text-fill-color: #34d399 !important;
+  background: rgba(16, 185, 129, 0.18) !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+  opacity: 1 !important;
+  animation: livePulse 2.2s infinite ease-in-out !important;
+}
+
+.tma-showcase-box,
+.tma-showcase-box div,
+.tma-showcase-box article,
+.tma-showcase-box a,
+.tma-showcase-box h3,
+.tma-showcase-box h4,
+.tma-showcase-box p,
+.tma-showcase-box span {
+  -webkit-text-fill-color: currentColor;
+}
+
+.tma-showcase-box {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  color: #f1f5f9 !important;
+}
+
+.tma-showcase-box a,
+.tma-showcase-box .card,
+.tma-showcase-box [class*="card"],
+.tma-showcase-box [class*="item"] {
+  background: rgba(20, 31, 56, 0.95) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+.tma-showcase-box a:hover,
+.tma-showcase-box .card:hover {
+  background: rgba(30, 46, 82, 0.98) !important;
+  border-color: #38bdf8 !important;
+}
+
+/* Bagian yang diklik / dipilih agar selalu gelap berkontras tinggi dengan teks jelas */
+.stage-card.is-active,
+.stage-btn.is-active,
+.pipeline-stage.is-active,
+.is-active,
+[aria-selected="true"],
+[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(79, 70, 229, 0.34)) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), 0 14px 32px -14px rgba(2, 6, 23, 0.9) !important;
+}
+
+.stage-card.is-active *,
+.stage-btn.is-active *,
+.pipeline-stage.is-active *,
+.is-active *,
+[aria-selected="true"] *,
+[aria-pressed="true"] * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Kartu identitas & logo di About agar teks + logo jelas dan rapi */
+.about-grid > div:last-child,
+.about-grid > div:last-child > div {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(22, 34, 62, 0.94)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+.about-grid > div:last-child *,
+.about-grid > div:last-child > div * {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+.about-grid img,
+.brand-icon img,
+.stack-card img,
+.m-icon-wrap img {
+  background: #f8fafc !important;
+  padding: 5px !important;
+  border-radius: 10px !important;
+}
+
+/* Footer bawah agar bersih, gelap, dan terbaca rapi */
+footer {
+  background: rgba(7, 12, 23, 0.94) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.18) !important;
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-pill {
+    animation: none !important;
+  }
+}

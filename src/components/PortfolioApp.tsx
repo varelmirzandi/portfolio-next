@@ -1005,7 +1005,7 @@ export default function PortfolioApp() {
                   marginBottom: "2.5rem",
                   padding: "1.35rem",
                   borderRadius: "20px",
-                  background: "var(--card-bg, rgba(255, 255, 255, 0.9))",
+                  background: "rgba(15, 23, 42, 0.92)",
                   border: "1px solid var(--border, rgba(148, 163, 184, 0.25))",
                   boxShadow: "0 12px 30px -18px rgba(15, 23, 42, 0.2)",
                 }}
