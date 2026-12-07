@@ -2309,15 +2309,15 @@ img[src*="esp32"],
   }
 }
 
+
 /* === UNIFIED ESPRESSIF LOGO BADGE === */
+/* Banner logo pada kartu Projects */
 .card-media img,
 .project-media img,
-.flip-front img,
-.stack-card img,
-img[src*="espressif-svgrepo-com.png"] {
+.flip-front img {
   width: auto !important;
-  max-width: 170px !important;
-  max-height: 82px !important;
+  max-width: 165px !important;
+  max-height: 78px !important;
   height: auto !important;
   margin: 0 auto !important;
   display: block !important;
@@ -2327,4 +2327,20 @@ img[src*="espressif-svgrepo-com.png"] {
   border-radius: 12px !important;
   object-fit: contain !important;
   box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35) !important;
+}
+
+/* Kotak logo seragam & proporsional pada tab Tech Stack */
+.stack-card img {
+  width: 68px !important;
+  height: 68px !important;
+  max-width: 68px !important;
+  max-height: 68px !important;
+  margin: 0 auto 0.75rem auto !important;
+  display: block !important;
+  background: rgba(248, 250, 252, 0.96) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  padding: 10px !important;
+  border-radius: 14px !important;
+  object-fit: contain !important;
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.35) !important;
 }
