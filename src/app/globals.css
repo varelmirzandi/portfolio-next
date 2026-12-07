@@ -2691,3 +2691,68 @@ header a[href="#home"] img[src*="logo-varel.png"],
   background-color: transparent !important;
   object-fit: contain !important;
 }
+
+/* === DARK SLATE-CYAN SCROLLBAR FOR COMMAND SNIPPETS === */
+/* Gaya scrollbar gelap ramping & selaras untuk blok perintah operasional dan kode */
+pre,
+code,
+.card pre,
+.card code,
+[class*="command"],
+[class*="snippet"],
+[class*="terminal"] {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(56, 189, 248, 0.35) rgba(15, 23, 42, 0.45) !important;
+}
+
+pre::-webkit-scrollbar,
+code::-webkit-scrollbar,
+.card pre::-webkit-scrollbar,
+.card code::-webkit-scrollbar,
+[class*="command"]::-webkit-scrollbar,
+[class*="snippet"]::-webkit-scrollbar,
+[class*="terminal"]::-webkit-scrollbar {
+  height: 5px !important;
+  width: 5px !important;
+}
+
+pre::-webkit-scrollbar-track,
+code::-webkit-scrollbar-track,
+.card pre::-webkit-scrollbar-track,
+.card code::-webkit-scrollbar-track,
+[class*="command"]::-webkit-scrollbar-track,
+[class*="snippet"]::-webkit-scrollbar-track,
+[class*="terminal"]::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45) !important;
+  border-radius: 999px !important;
+}
+
+pre::-webkit-scrollbar-thumb,
+code::-webkit-scrollbar-thumb,
+.card pre::-webkit-scrollbar-thumb,
+.card code::-webkit-scrollbar-thumb,
+[class*="command"]::-webkit-scrollbar-thumb,
+[class*="snippet"]::-webkit-scrollbar-thumb,
+[class*="terminal"]::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.32) !important;
+  border-radius: 999px !important;
+}
+
+pre::-webkit-scrollbar-thumb:hover,
+code::-webkit-scrollbar-thumb:hover,
+.card pre::-webkit-scrollbar-thumb:hover,
+.card code::-webkit-scrollbar-thumb:hover,
+[class*="command"]::-webkit-scrollbar-thumb:hover,
+[class*="snippet"]::-webkit-scrollbar-thumb:hover,
+[class*="terminal"]::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.65) !important;
+}
+
+pre::-webkit-scrollbar-button,
+code::-webkit-scrollbar-button,
+.card pre::-webkit-scrollbar-button,
+.card code::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
