@@ -992,7 +992,8 @@ export default function PortfolioApp() {
                           </div>
                         </div>
                       </div>
-                    ))}
+                    );
+                  })}
                   </div>
                 );
               })()}
@@ -1155,7 +1156,9 @@ export default function PortfolioApp() {
                   const items = filteredCerts.filter((c) => c.issuer === groupName);
                   if (items.length === 0) return null;
                   const colsClass =
-                    items.length >= 3
+                    items.length === 8
+                      ? "grid-balanced"
+                      : items.length >= 3
                       ? "grid-3"
                       : items.length === 2
                       ? "grid-2-even"
