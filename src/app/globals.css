@@ -2344,3 +2344,27 @@ img[src*="esp32"],
   object-fit: contain !important;
   box-shadow: 0 6px 16px rgba(2, 6, 23, 0.35) !important;
 }
+
+/* === TIGHTEN BOTTOM CONTACT & FOOTER SPACING === */
+#contact.sec,
+section#contact {
+  min-height: auto !important;
+  padding-bottom: 2.5rem !important;
+  margin-bottom: 0 !important;
+}
+
+#contact .contact-grid {
+  margin-bottom: 0 !important;
+}
+
+main > section:last-of-type,
+.sec:last-of-type {
+  padding-bottom: 2.5rem !important;
+  margin-bottom: 0 !important;
+}
+
+footer {
+  margin-top: 0 !important;
+  padding-top: 1.4rem !important;
+  padding-bottom: 1.6rem !important;
+}
