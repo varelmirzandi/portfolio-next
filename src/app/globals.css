@@ -1703,3 +1703,128 @@ section[id] .sec-head {
     transform: none !important;
   }
 }
+
+/* === LIVE MOTION & MICRO-INTERACTIONS UPGRADE === */
+@keyframes ambientOrbFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambientOrbFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 24px, 0) scale(1.05);
+  }
+}
+
+@keyframes liveStatusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes btnSheenSweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.status-dot,
+.live-pill::before {
+  animation: liveStatusPulse 2.1s infinite;
+}
+
+.glow-orb.orb-left {
+  animation: ambientOrbFloatA 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.glow-orb.orb-right {
+  animation: ambientOrbFloatB 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.card,
+.flip-face,
+.m-box {
+  transition:
+    transform 0.34s var(--spring, cubic-bezier(0.22, 1.18, 0.36, 1)),
+    box-shadow 0.34s ease,
+    border-color 0.28s ease;
+}
+
+.card:hover,
+.m-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-active, rgba(79, 70, 229, 0.45));
+  box-shadow:
+    0 22px 46px -22px rgba(49, 46, 129, 0.28),
+    0 0 0 1px rgba(79, 70, 229, 0.14);
+}
+
+.s-tag,
+.tag {
+  transition: transform 0.24s var(--ease, ease), background-color 0.24s ease, border-color 0.24s ease;
+}
+
+.s-tag:hover,
+.tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-active, rgba(79, 70, 229, 0.45));
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.34),
+    transparent
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  animation: btnSheenSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* === LIVE MOTION & MICRO-INTERACTIONS UPGRADE === */
+  .status-dot,
+  .live-pill::before,
+  .glow-orb.orb-left,
+  .glow-orb.orb-right,
+  .btn-primary::after {
+    animation: none !important;
+  }
+  .card,
+  .flip-face,
+  .m-box,
+  .s-tag,
+  .tag {
+    transition: none !important;
+  }
+}
