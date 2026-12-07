@@ -2218,3 +2218,60 @@ footer {
     animation: none !important;
   }
 }
+
+/* === EXACT TARGET FIXES: PIPELINE ACTIVE, NO DOUBLE CARD BOX, CLEAR LOGOS === */
+/* Tombol pipeline stage saat diklik / aktif */
+.pipeline-strip button,
+.pipeline-strip [role="button"] {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+
+.pipeline-strip button.is-active,
+.pipeline-strip button.active,
+.pipeline-strip button[aria-pressed="true"],
+.pipeline-strip [role="button"].is-active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(79, 70, 229, 0.36)) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.55), 0 12px 28px -12px rgba(2, 6, 23, 0.9) !important;
+}
+
+.pipeline-strip button.is-active *,
+.pipeline-strip button.active *,
+.pipeline-strip button[aria-pressed="true"] *,
+.pipeline-strip [role="button"].is-active * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Cegah efek kotak dobel di belakang card proyek / flip-card */
+.flip-card,
+.flip-inner {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.flip-back {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: #f8fafc !important;
+}
+
+/* Area logo/gambar pada card proyek & stack agar logo gelap/transparan tetap jelas */
+.card-media img,
+.project-media img,
+.flip-front img,
+.stack-card img {
+  background: rgba(241, 245, 249, 0.94) !important;
+  padding: 10px !important;
+  border-radius: 12px !important;
+  object-fit: contain !important;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35) !important;
+}

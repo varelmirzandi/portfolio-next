@@ -523,54 +523,7 @@ export default function PortfolioApp() {
               >
                 Projects ↗
               </motion.a>
-              <motion.a
-                href="#portfolio"
-                className="btn btn-secondary"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 360, damping: 24 }}
-              >
-              </motion.a>
-              <motion.a
-                href="#contact"
-                className="btn btn-secondary"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 360, damping: 24 }}
-              >
-                Contact ✉
-              </motion.a>
-            </div>
-
-            <div className="gsap-hero-item quick-links">
-              <a
-                href="https://github.com/varelmirzandi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="q-link"
-              >
-                GitHub @varelmirzandi ↗
-              </a>
-              <a
-                href="https://varelmirzandi.github.io"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="q-link"
-              >
-                GitHub Pages ↗
-              </a>
-            </div>
-          </div>
-
-          <div className="gsap-hero-panel gsap-hero-float hero-panel">
-            <div className="panel-top">
-              <span>lab-telemetry.local • 3D View</span>
-              <span className="live-pill">● ONLINE</span>
-            </div>
-
-            <NetworkMesh3D />
-
-            <div className="mini-metrics">
+<div className="mini-metrics">
               <div className="m-box">
                 <span className="m-icon-wrap">
                   <img src="assets/img/nginx_logo_icon_145035.png" alt="Nginx" />
