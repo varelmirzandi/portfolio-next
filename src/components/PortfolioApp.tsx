@@ -689,7 +689,7 @@ export default function PortfolioApp() {
                     <img src="assets/img/favicon-tab.png" alt="VM Monogram" />
                   </span>
                   <div>
-                    <div className="id-badge-name">Varel</div>
+                    <div className="id-badge-name">Varel Bambang Mirzandi</div>
                     <div className="id-badge-role">Network &amp; Linux Lab</div>
                   </div>
                 </div>
