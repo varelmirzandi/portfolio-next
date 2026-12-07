@@ -2308,3 +2308,23 @@ img[src*="esp32"],
     grid-template-columns: 1fr !important;
   }
 }
+
+/* === UNIFIED ESPRESSIF LOGO BADGE === */
+.card-media img,
+.project-media img,
+.flip-front img,
+.stack-card img,
+img[src*="espressif-svgrepo-com.png"] {
+  width: auto !important;
+  max-width: 170px !important;
+  max-height: 82px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  display: block !important;
+  background: rgba(248, 250, 252, 0.96) !important;
+  border: none !important;
+  padding: 10px 16px !important;
+  border-radius: 12px !important;
+  object-fit: contain !important;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35) !important;
+}

@@ -180,7 +180,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "iot",
     title: "ESP32 + LM35 Telemetry",
-    image: "assets/img/esp32-removebg-preview.png",
+    image: "assets/img/espressif-svgrepo-com.png",
     imageAlt: "ESP32 + LM35 Telemetry",
     category: "iot",
     description:
@@ -412,7 +412,7 @@ export const TECH_STACK: TechStackItem[] = [
   { name: "Cisco", role: "Switching & ACL", image: "assets/img/Cisco-Logo-2006-presente-650x366-removebg-preview.png" },
   { name: "Ubuntu", role: "Linux Server", image: "assets/img/ubuntu-logo-svgrepo-com.png" },
   { name: "Nginx", role: "Reverse Proxy", image: "assets/img/nginx_logo_icon_145035.png" },
-  { name: "ESP32", role: "IoT Telemetry", image: "assets/img/esp32-removebg-preview.png" },
+  { name: "ESP32", role: "IoT Telemetry", image: "assets/img/espressif-svgrepo-com.png" },
   { name: "Python", role: "API & Scripting", image: "assets/img/python-removebg-preview.png" },
 ];
 
