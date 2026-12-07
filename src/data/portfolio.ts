@@ -413,7 +413,7 @@ export const TECH_STACK: TechStackItem[] = [
   { name: "Ubuntu", role: "Linux Server", image: "assets/img/ubuntu-logo-svgrepo-com.png" },
   { name: "Nginx", role: "Reverse Proxy", image: "assets/img/nginx_logo_icon_145035.png" },
   { name: "ESP32", role: "IoT Telemetry", image: "assets/img/espressif-svgrepo-com.png" },
-  { name: "Python", role: "API & Scripting", image: "assets/img/python-removebg-preview.png" },
+  { name: "Python", role: "API & Scripting", image: "assets/img/logo-python-svgrepo-com.png" },
 ];
 
 export const QUICK_COMMANDS: QuickCommandItem[] = [
