@@ -439,7 +439,7 @@ export default function PortfolioApp() {
         <div className="nav-inner">
           <a href="#home" className="brand">
             <span className="brand-icon">
-              <img src="assets/img/favicon-tab.png" alt="VM Logo" />
+              <img src="assets/img/logo-varel.png" alt="VM Logo" />
             </span>
             <span>VarelMirzandi</span>
           </a>
@@ -686,7 +686,7 @@ export default function PortfolioApp() {
               >
                 <div className="id-badge-top">
                   <span className="id-badge-mark" style={{ background: "transparent", padding: 0 }}>
-                    <img src="assets/img/varel-logo-badge.png" alt="Varel Mirzandi Monogram" style={{ maxWidth: "44px", height: "auto" }} />
+                    <img src="assets/img/logo-varel.png" alt="Varel Mirzandi Monogram" style={{ maxWidth: "44px", height: "auto" }} />
                   </span>
                   <div>
                     <div className="id-badge-name">Varel Bambang Mirzandi</div>
