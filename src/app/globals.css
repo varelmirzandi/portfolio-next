@@ -2249,16 +2249,44 @@ footer {
   box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35) !important;
 }
 
+
 /* === ESP32 LOGO CONTRAST & CLEAN CARD LAYERS === */
-/* Logo ESP32 berwarna putih: beri wadah gelap agar logonya jelas terlihat */
+/* Samakan model wadah logo proyek agar semuanya berupa kotak badge seragam di tengah */
+.card-media img,
+.project-media img,
+.flip-front img,
+.stack-card img {
+  width: auto !important;
+  max-width: 170px !important;
+  max-height: 82px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  display: block !important;
+  background: rgba(248, 250, 252, 0.96) !important;
+  padding: 10px 16px !important;
+  border-radius: 12px !important;
+  object-fit: contain !important;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35) !important;
+}
+
+/* Khusus logo ESP32 (putih): tetap kotak badge ukuran sama, tapi latar gelap beraksen cyan */
 img[src*="esp32"],
 .card-media img[src*="esp32"],
+.project-media img[src*="esp32"],
 .flip-front img[src*="esp32"],
 .stack-card img[src*="esp32"] {
-  background: linear-gradient(145deg, #0f172a, #1e293b) !important;
-  border: 1px solid rgba(56, 189, 248, 0.35) !important;
-  padding: 10px !important;
+  width: auto !important;
+  max-width: 170px !important;
+  max-height: 82px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  display: block !important;
+  background: linear-gradient(145deg, #111b33, #1a294d) !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  padding: 10px 16px !important;
   border-radius: 12px !important;
+  object-fit: contain !important;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45) !important;
 }
 
 /* Hindari kotak ganda/bertumpuk di belakang kartu */
@@ -2279,70 +2307,4 @@ img[src*="esp32"],
   .grid-2-even {
     grid-template-columns: 1fr !important;
   }
-}
-
-
-/* Wrapper .avatar-wrap harus polos/transparan agar tidak muncul kotak ganda di belakang 
-
-
-
-
-
-/* Pastikan kartu utama hanya satu lapis tanpa bayangan/border luar tambahan */
-.card,
-.pillar-card,
-.case-card,
-.gsap-stat-card {
-  box-shadow: 0 10px 26px -16px rgba(2, 6, 23, 0.75) !important;
-}
-/* === FINAL ABOUT IDENTITY CARD (SINGLE LAYER, DARK SLATE, HIGH CONTRAST) === */
-.about-grid > .avatar-wrap,
-.avatar-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-}
-
-.avatar-card {
-  width: 100%;
-  max-width: 340px;
-  border-radius: 20px;
-  padding: 1.25rem;
-  background: linear-gradient(145deg, #111827 0%, #17223b 100%);
-  border: 1px solid rgba(56, 189, 248, 0.34);
-  box-shadow: 0 18px 36px -18px rgba(2, 6, 23, 0.9);
-  color: #f8fafc;
-}
-
-.avatar-card .id-badge-name {
-  color: #ffffff;
-  -webkit-text-fill-color: #ffffff;
-  font-weight: 700;
-}
-
-.avatar-card .id-badge-role,
-.avatar-card .id-badge-meta,
-.avatar-card .id-badge-meta span {
-  color: #cbd5e1;
-  -webkit-text-fill-color: #cbd5e1;
-}
-
-.avatar-card .id-badge-mark {
-  background: #f8fafc;
-  border-radius: 12px;
-  padding: 4px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.avatar-card .id-badge-mark img {
-  background: transparent;
-  padding: 0;
-  border-radius: 8px;
-  box-shadow: none;
 }
