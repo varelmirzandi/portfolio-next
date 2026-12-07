@@ -253,7 +253,7 @@ export default function PortfolioApp() {
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    const sectionIds = ["home", "about", "portfolio", "arcade", "contact"];
+    const sectionIds = ["home", "about", "portfolio", "contact"];
     const onScroll = () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
@@ -457,10 +457,7 @@ export default function PortfolioApp() {
               ))}
             </nav>
 
-            
-                );
-              })}
-            </div>
+
 
             <motion.div
               key={activeStage.step}
