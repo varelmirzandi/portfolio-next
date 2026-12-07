@@ -903,9 +903,15 @@ export default function PortfolioApp() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="grid-3">
-                {PROJECTS.filter((p) => matchesFilter(p.category, p.searchMeta, p.title, p.description)).map(
-                  (proj) => {
+              {(() => {
+                const filteredProjects = PROJECTS.filter((p) =>
+                  matchesFilter(p.category, p.searchMeta, p.title, p.description)
+                );
+                const projectGridClass =
+                  filteredProjects.length === 4 ? "grid-2-even" : "grid-3";
+                return (
+                  <div className={projectGridClass}>
+                    {filteredProjects.map((proj) => {
                     const isFlipped = Boolean(flippedIds[proj.id]);
                     return (
                       <div
@@ -986,10 +992,10 @@ export default function PortfolioApp() {
                           </div>
                         </div>
                       </div>
-                    );
-                  }
-                )}
-              </div>
+                    ))}
+                  </div>
+                );
+              })()}
 
             {TMA_POSTS.length > 0 && (
               <div
