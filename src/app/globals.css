@@ -2308,3 +2308,34 @@ img[src*="esp32"],
     grid-template-columns: 1fr !important;
   }
 }
+
+/* === CLEAN AVATAR WRAPPER & SINGLE-LAYER CARDS === */
+/* Wrapper .avatar-wrap harus polos/transparan agar tidak muncul kotak ganda di belakang .avatar-card */
+.about-grid > .avatar-wrap,
+.avatar-wrap,
+.avatar-wrap > div:not(.avatar-card) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.avatar-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(22, 34, 62, 0.94)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.32) !important;
+  box-shadow: 0 18px 36px -18px rgba(2, 6, 23, 0.85) !important;
+  color: #f8fafc !important;
+}
+
+.avatar-card * {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+/* Pastikan kartu utama hanya satu lapis tanpa bayangan/border luar tambahan */
+.card,
+.pillar-card,
+.case-card,
+.gsap-stat-card {
+  box-shadow: 0 10px 26px -16px rgba(2, 6, 23, 0.75) !important;
+}
