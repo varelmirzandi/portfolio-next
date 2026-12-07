@@ -2368,3 +2368,30 @@ footer {
   padding-top: 1.4rem !important;
   padding-bottom: 1.6rem !important;
 }
+
+/* === CONTACT INPUT PADDING & BOX SPACING === */
+#contact .card {
+  padding: 1.75rem 1.85rem !important;
+  box-sizing: border-box !important;
+}
+
+#contact .card form,
+#contact .card .form-group,
+#contact .card .field {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#contact .card input,
+#contact .card textarea {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0.72rem 0.9rem !important;
+}
+
+@media (max-width: 640px) {
+  #contact .card {
+    padding: 1.35rem 1.25rem !important;
+  }
+}
