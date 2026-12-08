@@ -23,7 +23,6 @@ import NetworkMesh3D from "./NetworkMesh3D";
 gsap.registerPlugin(ScrollTrigger);
 
 const COMMENTS_KEY = "varel-comments-v2";
-const BEST_KEY = "varel-packet-best-v1";
 
 const DEFAULT_COMMENTS: CommentItem[] = [
   {
@@ -377,8 +376,6 @@ export default function PortfolioApp() {
     { id: "portfolio", label: "Portfolio" },
     { id: "contact", label: "Contact" },
   ];
-
-  const visibleCerts = CERTIFICATES.filter((c) => showAllCerts || c.featured);
   const activeStage = PIPELINE_STAGES[selectedStageIdx] || PIPELINE_STAGES[0];
 
 
@@ -438,6 +435,7 @@ export default function PortfolioApp() {
         <div className="nav-inner">
           <a href="#home" className="brand">
             <span className="brand-icon">
+              // eslint-disable-next-line @next/next/no-img-element
               <img src="assets/img/logo-varel.png" alt="VM Logo" />
             </span>
             <span>VarelMirzandi</span>
@@ -564,6 +562,7 @@ export default function PortfolioApp() {
             <div className="mini-metrics">
               <div className="m-box">
                 <span className="m-icon-wrap">
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img src="assets/img/nginx_logo_icon_145035.png" alt="Nginx" />
                 </span>
                 <div className="m-text">
@@ -573,6 +572,7 @@ export default function PortfolioApp() {
               </div>
               <div className="m-box">
                 <span className="m-icon-wrap">
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img src="assets/img/ubuntu-logo-svgrepo-com.png" alt="Ubuntu" />
                 </span>
                 <div className="m-text">
@@ -582,6 +582,7 @@ export default function PortfolioApp() {
               </div>
               <div className="m-box">
                 <span className="m-icon-wrap">
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img src="assets/img/mikrotik-removebg-preview.png" alt="MikroTik" />
                 </span>
                 <div className="m-text">
@@ -685,6 +686,7 @@ export default function PortfolioApp() {
               >
                 <div className="id-badge-top">
                   <span className="id-badge-mark" style={{ background: "transparent", padding: 0, width: "74px", height: "74px", flexShrink: 0 }}>
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img src="assets/img/logo-varel.png" alt="Varel Mirzandi Monogram" style={{ width: "68px", height: "68px", maxWidth: "none", objectFit: "contain" }} />
                   </span>
                   <div>
@@ -911,6 +913,7 @@ export default function PortfolioApp() {
                         <div className="flip-inner">
                           <div className="flip-face flip-front">
                             <div className="banner-box">
+                              // eslint-disable-next-line @next/next/no-img-element
                               <img src={proj.image} alt={proj.imageAlt} />
                             </div>
                             <h3>{proj.title}</h3>
@@ -1174,6 +1177,7 @@ export default function PortfolioApp() {
                             }
                           >
                             <div className="banner-box" style={{ height: "190px", padding: "0.45rem" }}>
+                              // eslint-disable-next-line @next/next/no-img-element
                               <img src={cert.image} alt={cert.imageAlt} />
                             </div>
                             <h3>{cert.title}</h3>
@@ -1215,6 +1219,7 @@ export default function PortfolioApp() {
                   whileHover={{ y: -5 }}
                 >
                   <div className="stack-img">
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.image} alt={item.name}  className={item.image.includes("esp32") ? "esp32-icon" : ""}/>
                   </div>
                   <div className="stack-title">{item.name}</div>
@@ -1446,6 +1451,7 @@ export default function PortfolioApp() {
                 </div>
               </div>
               <div style={{ background: "#f1f5f9", borderRadius: "12px", padding: "0.6rem", display: "flex", justifyContent: "center" }}>
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={previewCert.image}
                   alt={previewCert.title}
