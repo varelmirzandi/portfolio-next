@@ -2774,3 +2774,9 @@ code::-webkit-scrollbar-button,
   object-fit: contain;
   filter: grayscale(100%) contrast(1.2) brightness(0.15);
 }
+
+#portfolio .banner-box img[src*="Cisco"] {
+  max-width: 78% !important;
+  max-height: 54% !important;
+  object-fit: contain !important;
+}

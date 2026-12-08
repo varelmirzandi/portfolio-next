@@ -863,7 +863,7 @@ export default function PortfolioApp() {
               {(() => {
                 const filteredProjects = PROJECTS.filter((p) =>
                   matchesFilter(p.category, p.searchMeta, p.title, p.description)
-                );
+                ).slice(0, 6);
                 const projectGridClass =
                   filteredProjects.length === 4 ? "grid-2-even" : "grid-3";
                 return (
