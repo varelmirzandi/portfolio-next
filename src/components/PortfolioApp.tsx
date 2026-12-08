@@ -33,35 +33,6 @@ const DEFAULT_COMMENTS: CommentItem[] = [
     msg: "Thank you for visiting! Feel free to explore my Linux, network, and IoT labs.",
   },
 ];
-
-interface DropItem {
-  x: number;
-  y: number;
-  r: number;
-  vy: number;
-  bad: boolean;
-  label: string;
-  trail: { x: number; y: number }[];
-}
-
-interface RippleItem {
-  x: number;
-  y: number;
-  r: number;
-  maxR: number;
-  alpha: number;
-  bad: boolean;
-}
-
-interface PopupItem {
-  x: number;
-  y: number;
-  vy: number;
-  alpha: number;
-  text: string;
-  bad: boolean;
-}
-
 export default function PortfolioApp() {
   const [showAllTma, setShowAllTma] = useState<boolean>(false);
   const [navHidden, setNavHidden] = useState<boolean>(false);
@@ -280,7 +251,6 @@ export default function PortfolioApp() {
   const [activePane, setActivePane] = useState<ShowcasePane>("projects");
   const [activeCat, setActiveCat] = useState<CategoryId>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [showAllCerts, setShowAllCerts] = useState<boolean>(false);
   const [previewCert, setPreviewCert] = useState<{ title: string; image: string; desc: string } | null>(null);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
 
