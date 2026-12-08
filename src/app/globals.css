@@ -2760,40 +2760,42 @@ code::-webkit-scrollbar-button,
 /* === MONOCHROME PROJECT LOGOS & CLEAN FIT === */
 #portfolio .flip-card .banner-box,
 #portfolio .flip-card .banner-box:has(img) {
+  height: 200px !important;
+  min-height: 200px !important;
   background: #f8fafc !important;
   background-image: none !important;
   border: 1px solid rgba(15, 23, 42, 0.14) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0.5rem !important;
+  padding: 0.75rem !important;
   overflow: hidden !important;
 }
 
 #portfolio .flip-card .banner-box img {
   width: auto !important;
-  height: 92px !important;
-  max-width: 88% !important;
-  max-height: 96px !important;
+  height: 112px !important;
+  max-width: 90% !important;
+  max-height: 118px !important;
   object-fit: contain !important;
   background: transparent !important;
   filter: grayscale(100%) contrast(1.35) brightness(0.14) !important;
-  transform: scale(1.05) !important;
+  transform: scale(1.08) !important;
 }
 
 #portfolio .flip-card .banner-box img[src*="Cisco"] {
   height: auto !important;
-  max-height: 96px !important;
+  max-height: 112px !important;
   max-width: 92% !important;
-  transform: scale(1.55) !important;
+  transform: scale(1.32) !important;
 }
 
 #portfolio .flip-card .banner-box img[src*="ubuntu"] {
-  height: 96px !important;
+  height: 114px !important;
   transform: scale(1.12) !important;
 }
 
 #portfolio .flip-card .banner-box img[src*="esp32"] {
-  height: 96px !important;
+  height: 114px !important;
   transform: scale(1.12) !important;
 }
