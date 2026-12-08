@@ -2766,16 +2766,16 @@ code::-webkit-scrollbar-button,
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0.85rem !important;
+  padding: 0.9rem !important;
   overflow: hidden !important;
 }
 
 #portfolio .flip-card .banner-box img {
   width: auto !important;
   height: auto !important;
-  max-width: 82% !important;
-  max-height: 76% !important;
+  max-width: 84% !important;
+  max-height: 72% !important;
   object-fit: contain !important;
   background: transparent !important;
-  filter: grayscale(100%) contrast(1.35) brightness(0.12) !important;
+  filter: grayscale(100%) contrast(1.25) brightness(0.18) !important;
 }
