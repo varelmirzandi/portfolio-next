@@ -2834,3 +2834,16 @@ code::-webkit-scrollbar-button,
   margin-top: 0 !important;
   padding-top: 0.75rem !important;
 }
+
+/* === CENTER ODD TRAILING CARD IN PORTFOLIO GRIDS === */
+@media (min-width: 961px) {
+  #portfolio .grid-2-even > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
+    width: calc(50% - 0.625rem) !important;
+  }
+
+  #portfolio .grid-3 > :last-child:nth-child(3n + 1) {
+    grid-column: 2 / 3 !important;
+  }
+}
