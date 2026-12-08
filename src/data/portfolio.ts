@@ -260,7 +260,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "ansible-docker-lab",
     title: "Ansible Playbooks & Docker Compose Lab",
-    image: "assets/img/ubuntu.png",
+    image: "assets/img/ubuntu-logo-svgrepo-com.png",
     imageAlt: "Ansible Playbooks and Docker Compose Lab",
     category: "linux",
     description:

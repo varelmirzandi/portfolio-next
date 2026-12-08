@@ -2757,76 +2757,20 @@ code::-webkit-scrollbar-button,
   height: 0 !important;
 }
 
-/* === FINAL CLEANUP: PROJECT CARDS & MONOCHROME LOGOS === */
-#portfolio .grid-2,
-#portfolio .grid-2-even,
-#portfolio .grid-3,
-#portfolio .projects-grid,
-#portfolio .showcase-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 1.35rem !important;
-  align-items: stretch !important;
-  width: 100% !important;
+/* === MONOCHROME PROJECT LOGOS & CLEAN FIT === */
+#portfolio .banner-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  overflow: hidden;
 }
 
-@media (max-width: 960px) {
-  #portfolio .grid-2,
-  #portfolio .grid-2-even,
-  #portfolio .grid-3,
-  #portfolio .projects-grid,
-  #portfolio .showcase-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-}
-
-@media (max-width: 640px) {
-  #portfolio .grid-2,
-  #portfolio .grid-2-even,
-  #portfolio .grid-3,
-  #portfolio .projects-grid,
-  #portfolio .showcase-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-}
-
-#portfolio .flip-card,
-#portfolio .flip-inner,
-#portfolio .project-card {
-  min-height: 410px !important;
-  height: 100% !important;
-}
-
-#portfolio .banner-box,
-#portfolio .card-media,
-#portfolio .project-media {
-  height: 132px !important;
-  min-height: 132px !important;
-  padding: 0.85rem !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-  background: #f8fafc !important;
-  border: 1px solid rgba(148, 163, 184, 0.35) !important;
-  border-radius: 12px !important;
-}
-
-#portfolio .banner-box img,
-#portfolio .card-media img,
-#portfolio .project-media img,
-#portfolio .flip-front img {
-  width: auto !important;
-  height: auto !important;
-  max-width: 82% !important;
-  max-height: 82% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  object-fit: contain !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  filter: grayscale(100%) contrast(1.25) brightness(0.15) !important;
+#portfolio .banner-box img {
+  width: auto;
+  height: auto;
+  max-width: 85%;
+  max-height: 78%;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.2) brightness(0.15);
 }
