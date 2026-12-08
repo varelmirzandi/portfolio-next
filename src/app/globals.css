@@ -2766,21 +2766,34 @@ code::-webkit-scrollbar-button,
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0.55rem !important;
+  padding: 0.5rem !important;
   overflow: hidden !important;
 }
 
 #portfolio .flip-card .banner-box img {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
+  width: auto !important;
+  height: 92px !important;
+  max-width: 88% !important;
+  max-height: 96px !important;
   object-fit: contain !important;
   background: transparent !important;
   filter: grayscale(100%) contrast(1.35) brightness(0.14) !important;
-  transform: scale(1.08) !important;
+  transform: scale(1.05) !important;
 }
 
 #portfolio .flip-card .banner-box img[src*="Cisco"] {
+  height: auto !important;
+  max-height: 96px !important;
+  max-width: 92% !important;
   transform: scale(1.55) !important;
+}
+
+#portfolio .flip-card .banner-box img[src*="ubuntu"] {
+  height: 96px !important;
+  transform: scale(1.12) !important;
+}
+
+#portfolio .flip-card .banner-box img[src*="esp32"] {
+  height: 96px !important;
+  transform: scale(1.12) !important;
 }
