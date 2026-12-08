@@ -23,6 +23,7 @@ import NetworkMesh3D from "./NetworkMesh3D";
 gsap.registerPlugin(ScrollTrigger);
 
 const COMMENTS_KEY = "varel-comments-v2";
+const BEST_KEY = "varel-packet-best-v1";
 
 const DEFAULT_COMMENTS: CommentItem[] = [
   {
@@ -81,6 +82,259 @@ export default function PortfolioApp() {
 
   // Typewriter role state
   const [typedRole, setTypedRole] = useState<string>("");
+  useEffect(() => {
+    let pIdx = 0;
+    let cIdx = 0;
+    let deleting = false;
+    let timerId: number;
+
+    const tick = () => {
+      const current = HERO_PHRASES[pIdx];
+      if (!deleting) {
+        cIdx++;
+        setTypedRole(current.slice(0, cIdx));
+        if (cIdx === current.length) {
+          deleting = true;
+          timerId = window.setTimeout(tick, 2500);
+          return;
+        }
+        timerId = window.setTimeout(tick, 90);
+      } else {
+        cIdx--;
+        setTypedRole(current.slice(0, cIdx));
+        if (cIdx === 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % HERO_PHRASES.length;
+          timerId = window.setTimeout(tick, 480);
+          return;
+        }
+        timerId = window.setTimeout(tick, 48);
+      }
+    };
+
+    tick();
+    return () => window.clearTimeout(timerId);
+  }, []);
+
+  // GSAP complex hero stagger, workflow bar & scroll depth
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth <= 1024) {
+      return;
+    }
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.fromTo(
+        ".gsap-hero-item",
+        { y: 24, opacity: 0.25, scale: 0.985 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.9,
+          stagger: 0.09,
+          clearProps: "transform",
+        }
+      ).fromTo(
+        ".gsap-hero-panel",
+        { y: 28, opacity: 0.35, scale: 0.97 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 1.0,
+          clearProps: "transform",
+        },
+        "-=0.65"
+      );
+
+      gsap.to(".gsap-hero-float", {
+        y: -9,
+        duration: 2.9,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".gsap-hero-panel", {
+        y: -26,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.from(".gsap-stat-card", {
+        y: 24,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".stats-row",
+          start: "top 86%",
+          once: true,
+        },
+      });
+
+      gsap.fromTo(
+        ".workflow-fill",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".workflow-box",
+            start: "top 82%",
+            end: "bottom 55%",
+            scrub: true,
+          },
+        }
+      );
+
+      gsap.to(".orb-left", {
+        x: 32,
+        y: 26,
+        duration: 7,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".orb-right", {
+        x: -28,
+        y: -24,
+        duration: 8.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.utils.toArray<HTMLElement>(".extra-block").forEach((block) => {
+        gsap.from(block, {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: block,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+
+      gsap.from(".contact-grid .card", {
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.14,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".contact-grid",
+          start: "top 86%",
+          once: true,
+        },
+      });
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  // Scroll progress, active nav, back-to-top
+  const [scrollRatio, setScrollRatio] = useState<number>(0);
+  const [activeNav, setActiveNav] = useState<string>("home");
+  const [showBackTop, setShowBackTop] = useState<boolean>(false);
+  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    const sectionIds = ["home", "about", "portfolio", "contact"];
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+      setScrollRatio(ratio);
+      setShowBackTop(window.scrollY > 420);
+
+      const pos = window.scrollY + 180;
+      let currentId = "home";
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= pos) currentId = id;
+      });
+      setActiveNav(currentId);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Active pipeline stage
+  const [selectedStageIdx, setSelectedStageIdx] = useState<number>(0);
+
+  // Showcase state
+  const [activePane, setActivePane] = useState<ShowcasePane>("projects");
+  const [activeCat, setActiveCat] = useState<CategoryId>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showAllCerts, setShowAllCerts] = useState<boolean>(false);
+  const [previewCert, setPreviewCert] = useState<{ title: string; image: string; desc: string } | null>(null);
+  const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
+
+  const toggleFlip = (id: string, next?: boolean) => {
+    setFlippedIds((prev) => ({
+      ...prev,
+      [id]: typeof next === "boolean" ? next : !prev[id],
+    }));
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setFlippedIds({}); setPreviewCert(null); }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const matchesFilter = (cat: Exclude<CategoryId, "all">, meta: string, title: string, desc: string) => {
+    const catOk = activeCat === "all" || cat === activeCat;
+    const qOk =
+      !normalizedQuery ||
+      `${meta} ${title} ${desc}`.toLowerCase().includes(normalizedQuery);
+    return catOk && qOk;
+  };
+
+  // Comments state
+  const [comments, setComments] = useState<CommentItem[]>(() => {
+    if (typeof window === "undefined") return DEFAULT_COMMENTS;
+    try {
+      const raw = window.localStorage.getItem(COMMENTS_KEY);
+      if (!raw) return DEFAULT_COMMENTS;
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_COMMENTS;
+    } catch {
+      return DEFAULT_COMMENTS;
+    }
+  });
+  const [nameInput, setNameInput] = useState<string>("");
+  const [msgInput, setMsgInput] = useState<string>("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(COMMENTS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) setComments(parsed);
+      }
+    } catch {
+      // fallback ke DEFAULT_COMMENTS
+    }
+  }, []);
 
   const persistComments = (next: CommentItem[]) => {
     setComments(next);
@@ -134,6 +388,8 @@ export default function PortfolioApp() {
     { id: "portfolio", label: "Portfolio" },
     { id: "contact", label: "Contact" },
   ];
+
+  const visibleCerts = CERTIFICATES.filter((c) => showAllCerts || c.featured);
   const activeStage = PIPELINE_STAGES[selectedStageIdx] || PIPELINE_STAGES[0];
 
 
