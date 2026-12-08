@@ -864,8 +864,7 @@ export default function PortfolioApp() {
                 const filteredProjects = PROJECTS.filter((p) =>
                   matchesFilter(p.category, p.searchMeta, p.title, p.description)
                 );
-                const projectGridClass =
-                  filteredProjects.length === 4 ? "grid-2-even" : "grid-3";
+                const projectGridClass = "grid-2-even";
                 return (
                   <div className={projectGridClass}>
                     {filteredProjects.map((proj) => {
