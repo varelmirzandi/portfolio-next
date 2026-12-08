@@ -2758,10 +2758,34 @@ code::-webkit-scrollbar-button,
 }
 
 /* === MONOCHROME PROJECT LOGOS & CLEAN FIT === */
+#portfolio .flip-card,
+#portfolio .flip-inner {
+  min-height: 530px !important;
+  height: auto !important;
+}
+
+#portfolio .flip-face {
+  position: relative !important;
+  height: auto !important;
+  min-height: 530px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#portfolio .flip-card:not(.is-flipped) .flip-back,
+#portfolio .flip-card.is-flipped .flip-front {
+  display: none !important;
+}
+
+#portfolio .flip-card.is-flipped .flip-back,
+#portfolio .flip-card:not(.is-flipped) .flip-front {
+  display: flex !important;
+}
+
 #portfolio .flip-card .banner-box,
 #portfolio .flip-card .banner-box:has(img) {
-  height: 200px !important;
-  min-height: 200px !important;
+  height: 190px !important;
+  min-height: 190px !important;
   background: #f8fafc !important;
   background-image: none !important;
   border: 1px solid rgba(15, 23, 42, 0.14) !important;
@@ -2769,14 +2793,15 @@ code::-webkit-scrollbar-button,
   align-items: center !important;
   justify-content: center !important;
   padding: 0.75rem !important;
+  margin-bottom: 1rem !important;
   overflow: hidden !important;
 }
 
 #portfolio .flip-card .banner-box img {
   width: auto !important;
-  height: 112px !important;
+  height: 108px !important;
   max-width: 90% !important;
-  max-height: 118px !important;
+  max-height: 112px !important;
   object-fit: contain !important;
   background: transparent !important;
   filter: grayscale(100%) contrast(1.35) brightness(0.14) !important;
@@ -2785,17 +2810,27 @@ code::-webkit-scrollbar-button,
 
 #portfolio .flip-card .banner-box img[src*="Cisco"] {
   height: auto !important;
-  max-height: 112px !important;
+  max-height: 108px !important;
   max-width: 92% !important;
   transform: scale(1.32) !important;
 }
 
 #portfolio .flip-card .banner-box img[src*="ubuntu"] {
-  height: 114px !important;
+  height: 110px !important;
   transform: scale(1.12) !important;
 }
 
 #portfolio .flip-card .banner-box img[src*="esp32"] {
-  height: 114px !important;
+  height: 110px !important;
   transform: scale(1.12) !important;
+}
+
+#portfolio .flip-card .tags {
+  margin-top: auto !important;
+  margin-bottom: 0.85rem !important;
+}
+
+#portfolio .flip-card .flip-actions {
+  margin-top: 0 !important;
+  padding-top: 0.75rem !important;
 }
