@@ -200,7 +200,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "net",
     title: "Network Infrastructure Labs",
-    image: "assets/img/Cisco-Logo-2006-presente-650x366-removebg-preview.png",
+    image: "assets/img/routing.png",
     imageAlt: "Network Infrastructure Labs",
     category: "network",
     description:
@@ -469,7 +469,7 @@ export const CERTIFICATES: CertificateItem[] = [
 
 export const TECH_STACK: TechStackItem[] = [
   { name: "MikroTik", role: "Routing & Firewall", image: "assets/img/mikrotik-removebg-preview.png" },
-  { name: "Cisco", role: "Switching & ACL", image: "assets/img/Cisco-Logo-2006-presente-650x366-removebg-preview.png" },
+  { name: "Cisco", role: "Switching & ACL", image: "assets/img/routing.png" },
   { name: "Ubuntu", role: "Linux Server", image: "assets/img/ubuntu-logo-svgrepo-com.png" },
   { name: "Nginx", role: "Reverse Proxy", image: "assets/img/nginx_logo_icon_145035.png" },
   { name: "ESP32", role: "IoT Telemetry", image: "assets/img/espressif-svgrepo-com.png" },

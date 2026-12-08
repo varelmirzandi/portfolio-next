@@ -2758,10 +2758,11 @@ code::-webkit-scrollbar-button,
 }
 
 /* === MONOCHROME PROJECT LOGOS & CLEAN FIT === */
-#portfolio .banner-box,
-#portfolio .banner-box:has(img[src*="esp32-removebg-preview.png"]) {
+#portfolio .flip-card .banner-box,
+#portfolio .flip-card .banner-box:has(img) {
   background: #f8fafc !important;
-  border-color: rgba(148, 163, 184, 0.35) !important;
+  background-image: none !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2769,13 +2770,12 @@ code::-webkit-scrollbar-button,
   overflow: hidden !important;
 }
 
-#portfolio .banner-box img,
-#portfolio .banner-box img[src*="esp32-removebg-preview.png"],
-#portfolio .banner-box img[src*="Cisco"] {
+#portfolio .flip-card .banner-box img {
   width: auto !important;
   height: auto !important;
   max-width: 82% !important;
   max-height: 76% !important;
   object-fit: contain !important;
-  filter: grayscale(100%) contrast(1.3) brightness(0.12) !important;
+  background: transparent !important;
+  filter: grayscale(100%) contrast(1.35) brightness(0.12) !important;
 }
