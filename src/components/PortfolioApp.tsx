@@ -324,17 +324,6 @@ export default function PortfolioApp() {
   const [nameInput, setNameInput] = useState<string>("");
   const [msgInput, setMsgInput] = useState<string>("");
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(COMMENTS_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) setComments(parsed);
-      }
-    } catch {
-      // fallback ke DEFAULT_COMMENTS
-    }
-  }, []);
 
   const persistComments = (next: CommentItem[]) => {
     setComments(next);
