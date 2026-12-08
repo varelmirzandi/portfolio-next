@@ -340,7 +340,7 @@ export default function PortfolioApp() {
     if (!nameInput.trim() || !msgInput.trim()) return;
     const next: CommentItem[] = [
       {
-        id: String(Date.now()),
+        id: `comment-${comments.length + 1}-${nameInput.trim().slice(0, 8)}`,
         name: nameInput.trim(),
         date: new Date().toLocaleDateString("id-ID", {
           day: "2-digit",
