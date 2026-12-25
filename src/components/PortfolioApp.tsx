@@ -510,7 +510,7 @@ export default function PortfolioApp() {
                 GitHub @varelmirzandi ↗
               </a>
               <a
-                href="https://varelmirzandi.github.io"
+                href="https://varelmirzandi.my.id"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="q-link"

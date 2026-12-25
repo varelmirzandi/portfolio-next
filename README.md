@@ -1,6 +1,6 @@
 # Portfolio Website Source (`portfolio-next`)
 
-Kode sumber aplikasi *web* portofolio personal yang dibangun menggunakan **Next.js**, **React**, **TypeScript**, dan **Tailwind CSS**, serta dikonfigurasi untuk *static export* (`output: "export"`) ke repositori GitHub Pages (`varelmirzandi.github.io`).
+Kode sumber aplikasi *web* portofolio personal yang dibangun menggunakan **Next.js**, **React**, **TypeScript**, dan **Tailwind CSS**, serta dikonfigurasi untuk *static export* (`output: "export"`) ke repositori GitHub Pages (`varelmirzandi.my.id`).
 
 ## Struktur Utama
 - `src/app/` — *Layout*, gaya global (`globals.css`), dan halaman utama (`page.tsx`).
